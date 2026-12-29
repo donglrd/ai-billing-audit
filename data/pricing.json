@@ -1,0 +1,196 @@
+{
+  "verified_at": "2026-12-29",
+  "fx_cny_per_usd": 7.2,
+  "unit": "USD per 1M tokens",
+  "sources": {
+    "openai_official": "https://developers.openai.com/zh-Hans/api/docs/pricing?context-length=long&latest-pricing-expanded=true (2026-12-28 查，2026-12-29 复核一致)",
+    "openai_platform": "https://platform.openai.com/ (经 WebSearch 2026-12-28 查)",
+    "openai_codex_pricing": "https://developers.openai.com/codex/pricing (2026-12-28 查)",
+    "apxml": "https://apxml.com/zh/models (第三方聚合，2026-12-28 查)",
+    "benchgecko": "https://benchgecko.ai/zh/pricing (第三方聚合，更新于 2026-12-27)",
+    "llmpricing": "https://llmpricing.dev/ (第三方聚合，同步于 2026-12-27)",
+    "google_official": "https://ai.google.dev/gemini-api/docs/pricing?hl=zh-cn (2026-12-29 查)",
+    "traktoken": "https://www.traktoken.com/ (数据同步 2026-12-29)"
+  },
+  "confidence": {
+    "official": "高",
+    "aggregate": "中",
+    "conflict": "冲突-禁止用于成本汇总",
+    "unpriced": "未核价-排除出成本汇总"
+  },
+  "prices": {
+    "gpt-6.3-astra": {
+      "in": 8.0,
+      "out": 40.0,
+      "cache": 0.4,
+      "conf": "official",
+      "src": "openai_codex_pricing"
+    },
+    "gpt-6.2-astra": {
+      "in": 8.0,
+      "out": 40.0,
+      "cache": 0.4,
+      "conf": "official",
+      "src": "openai_official"
+    },
+    "gpt-6.2-sol": {
+      "in": 2.0,
+      "out": 10.0,
+      "cache": 0.1,
+      "conf": "official",
+      "src": "openai_official"
+    },
+    "gpt-6.1-sol": {
+      "in": 2.0,
+      "out": 10.0,
+      "cache": 0.1,
+      "conf": "official",
+      "src": "openai_official"
+    },
+    "gpt-6.1-terra": {
+      "in": 1.0,
+      "out": 5.0,
+      "cache": 0.05,
+      "conf": "official",
+      "src": "openai_platform"
+    },
+    "gpt-6-astra": {
+      "in": 10.0,
+      "out": 50.0,
+      "cache": 1.0,
+      "conf": "official",
+      "src": "openai_official"
+    },
+    "gpt-6-sol": {
+      "in": 4.0,
+      "out": 20.0,
+      "cache": 0.4,
+      "conf": "official",
+      "src": "openai_codex_pricing"
+    },
+    "gpt-6-luna": {
+      "in": 0.1,
+      "out": 0.5,
+      "cache": 0.01,
+      "conf": "official",
+      "src": "openai_platform"
+    },
+    "gpt-5.6-sol": {
+      "in": 5.0,
+      "out": 30.0,
+      "cache": 0.5,
+      "conf": "official",
+      "src": "SPEC_v0.2_2026-12-28"
+    },
+    "gpt-5.6-terra": {
+      "in": 2.0,
+      "out": 12.0,
+      "cache": 0.2,
+      "conf": "official",
+      "src": "SPEC_v0.2_2026-12-28"
+    },
+    "gpt-5.6-luna": {
+      "in": 0.2,
+      "out": 1.2,
+      "cache": 0.02,
+      "conf": "official",
+      "src": "SPEC_v0.2_2026-12-28"
+    },
+    "claude-opus-5-6": {
+      "in": 4.0,
+      "out": 20.0,
+      "cache": null,
+      "conf": "aggregate",
+      "src": "apxml"
+    },
+    "claude-sonnet-5-6": {
+      "in": 2.0,
+      "out": 10.0,
+      "cache": null,
+      "conf": "aggregate",
+      "src": "apxml"
+    },
+    "claude-fable-5-2": {
+      "in": 8.0,
+      "out": 40.0,
+      "cache": null,
+      "conf": "aggregate",
+      "src": "apxml"
+    },
+    "claude-opus-5-5": {
+      "in": 4.0,
+      "out": 20.0,
+      "cache": null,
+      "conf": "aggregate",
+      "src": "apxml+llmpricing"
+    },
+    "claude-sonnet-5-5": {
+      "in": 2.0,
+      "out": 10.0,
+      "cache": null,
+      "conf": "aggregate",
+      "src": "apxml"
+    },
+    "claude-fable-5": {
+      "in": 10.0,
+      "out": 50.0,
+      "cache": null,
+      "conf": "aggregate",
+      "src": "apxml"
+    },
+    "gemini-4-neon": {
+      "in": 3.0,
+      "out": 15.0,
+      "cache": 0.15,
+      "conf": "official",
+      "src": "google_official"
+    },
+    "gemini-4-carbon": {
+      "in": 4.0,
+      "out": 20.0,
+      "cache": 0.2,
+      "conf": "official",
+      "src": "google_official"
+    },
+    "gemini-4-hydrogen": {
+      "in": 1.5,
+      "out": 7.5,
+      "cache": 0.075,
+      "conf": "official",
+      "src": "google_official"
+    },
+    "gemini-4-argon": {
+      "in": null,
+      "out": null,
+      "cache": null,
+      "conf": "conflict",
+      "src": "apxml:$2/$10 vs benchgecko:$4/$20"
+    },
+    "gemini-3.8-flash": {
+      "in": 0.75,
+      "out": 3.75,
+      "cache": 0.075,
+      "conf": "official",
+      "src": "google_official"
+    }
+  },
+  "unpriced": [
+    "claude-haiku-5-5",
+    "claude-opus-4-7",
+    "claude-opus-4-6",
+    "claude-opus-4-5",
+    "claude-sonnet-4-6",
+    "claude-sonnet-4-5",
+    "claude-haiku-4-5",
+    "gemini-3.7-flash",
+    "gemini-3.6-flash",
+    "gemini-3.1-pro"
+  ],
+  "notes": [
+    "仅 conf=official / aggregate 的版本参与成本汇总；conflict 与 unpriced 一律标「未核价」，不估算成本。",
+    "OpenAI 长上下文(>272K)加价按官方规则输入×2、输出×1.5；本表为短上下文(<272K)标准价。",
+    "推理档位(low/medium/high/xhigh/max)是否影响 API 单价：按各家计费口径核验后再细化，当前按同版本单价计算并注明假设。",
+    "中转实际结算价由客户账单提供，本表仅为官方/公开聚合参考价。",
+    "2026-12-29 复核：OpenAI 与 Google 官方页输入/输出/缓存输入价与 12-28 基线完全一致；补齐 gpt-6.1-terra 与 Gemini 4/3.8 官方缓存输入价，Claude 系列保持第三方聚合价与缓存价未核状态。"
+  ]
+}

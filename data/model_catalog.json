@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-12-28",
+  "source": {
+    "codex": "GET https://relay05.gaccode.com/codex/v1/models (HTTP 200, 11 models)",
+    "claude": "GET https://gaccode.com/claudecode/v1/models (HTTP 200, 13 models)",
+    "agy": "agy models (HTTP 200, 25 version×effort entries)"
+  },
+  "versions": [
+    {
+      "client": "codex",
+      "effort_param": "-c model_reasoning_effort=<level>",
+      "model_param": "-m <MODEL>",
+      "efforts": ["low", "medium", "high", "xhigh"],
+      "models": [
+        "gpt-6.3-astra",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "gpt-6.1-terra",
+        "gpt-6.1-sol",
+        "gpt-6-astra",
+        "gpt-6-sol",
+        "gpt-6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-5.6-luna"
+      ]
+    },
+    {
+      "client": "claude",
+      "effort_param": "--effort <level>",
+      "model_param": "--model <MODEL>",
+      "efforts": ["low", "medium", "high", "xhigh", "max"],
+      "models": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6",
+        "claude-fable-5-2",
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5",
+        "claude-opus-5-5",
+        "claude-fable-5",
+        "claude-opus-4-7",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-5",
+        "claude-haiku-4-5"
+      ]
+    }
+  ],
+  "agy": {
+    "effort_param": "encoded in model id",
+    "model_param": "agy --set-model <MODEL>",
+    "combinations": [
+      {"version": "gemini-4-neon", "effort": "low", "model_id": "gemini-4-neon-low"},
+      {"version": "gemini-4-neon", "effort": "medium", "model_id": "gemini-4-neon-medium"},
+      {"version": "gemini-4-neon", "effort": "high", "model_id": "gemini-4-neon-high"},
+      {"version": "gemini-4-neon", "effort": "xhigh", "model_id": "gemini-4-neon-xhigh"},
+      {"version": "gemini-4-carbon", "effort": "low", "model_id": "gemini-4-carbon-low"},
+      {"version": "gemini-4-carbon", "effort": "medium", "model_id": "gemini-4-carbon-medium"},
+      {"version": "gemini-4-carbon", "effort": "high", "model_id": "gemini-4-carbon-high"},
+      {"version": "gemini-4-hydrogen", "effort": "low", "model_id": "gemini-4-hydrogen-low"},
+      {"version": "gemini-4-hydrogen", "effort": "medium", "model_id": "gemini-4-hydrogen-medium"},
+      {"version": "gemini-4-hydrogen", "effort": "high", "model_id": "gemini-4-hydrogen-high"},
+      {"version": "gemini-4-hydrogen", "effort": "xhigh", "model_id": "gemini-4-hydrogen-xhigh"},
+      {"version": "gemini-4-argon", "effort": "low", "model_id": "gemini-4-argon-low"},
+      {"version": "gemini-4-argon", "effort": "medium", "model_id": "gemini-4-argon-medium"},
+      {"version": "gemini-4-argon", "effort": "high", "model_id": "gemini-4-argon-high"},
+      {"version": "gemini-3.8-flash", "effort": "low", "model_id": "gemini-3.8-flash-low"},
+      {"version": "gemini-3.8-flash", "effort": "medium", "model_id": "gemini-3.8-flash-medium"},
+      {"version": "gemini-3.8-flash", "effort": "high", "model_id": "gemini-3.8-flash-high"},
+      {"version": "gemini-3.7-flash", "effort": "low", "model_id": "gemini-3.7-flash-low"},
+      {"version": "gemini-3.7-flash", "effort": "medium", "model_id": "gemini-3.7-flash-medium"},
+      {"version": "gemini-3.7-flash", "effort": "high", "model_id": "gemini-3.7-flash-high"},
+      {"version": "gemini-3.6-flash", "effort": "low", "model_id": "gemini-3.6-flash-low"},
+      {"version": "gemini-3.6-flash", "effort": "medium", "model_id": "gemini-3.6-flash-medium"},
+      {"version": "gemini-3.6-flash", "effort": "high", "model_id": "gemini-3.6-flash-high"},
+      {"version": "gemini-3.1-pro", "effort": "low", "model_id": "gemini-3.1-pro-low"},
+      {"version": "gemini-3.1-pro", "effort": "high", "model_id": "gemini-3.1-pro-high"}
+    ]
+  },
+  "totals": {
+    "codex_combinations": 44,
+    "claude_combinations": 65,
+    "agy_combinations": 25,
+    "total_combinations": 134,
+    "tasks_per_combination": 8,
+    "rounds": 2,
+    "total_runs": 2144
+  },
+  "notes": [
+    "codex / claude 档位是否全部被网关接受需先做可用性探测，不支持的组合标记不可用并排除出矩阵。",
+    "SPEC 第 3 节已核价的 6 个 GPT 版本与本目录存在错位（如 gpt-5.5 不在网关清单中），成本列须先补齐版本定价核验，未核价一律标「未核价」不进成本汇总。"
+  ]
+}

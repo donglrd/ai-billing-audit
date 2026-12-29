@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>常用任务成本-质量对照表（公开版）</title><style>
+:root{--bg:#ffffff;--soft:#f4f7fb;--blue-soft:#e8f1fb;--line:#d7e2ef;
+--ink:#1c2430;--muted:#5b6674;--primary:#1f4e79;--accent:#2b6cb0;--warn:#8a5a00;--warn-bg:#fdf5e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+line-height:1.7;font-size:15px}.wrap{max-width:960px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:30px;line-height:1.3;margin:0 0 14px;color:var(--ink);font-weight:700}
+h2{font-size:21px;margin:34px 0 12px;padding-left:12px;border-left:3px solid var(--primary)}
+h3{font-size:17px;margin:24px 0 8px;color:var(--primary)}
+p{margin:0 0 12px}table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;font-size:14px}
+th{background:var(--blue-soft);color:var(--primary);font-weight:600}
+tr:nth-child(even) td{background:#fafcff}
+ul,ol{margin:8px 0 12px;padding-left:24px}li{margin-bottom:6px}
+blockquote{margin:14px 0;padding:10px 16px;background:var(--warn-bg);border-left:3px solid #d6b26b;color:var(--warn);font-size:14px}
+blockquote p{margin:0 0 6px}blockquote p:last-child{margin:0}
+code{background:var(--soft);border:1px solid var(--line);padding:1px 5px;border-radius:3px;font-size:13px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto}
+pre code{background:none;border:none;padding:0}
+hr{border:none;border-top:1px solid var(--line);margin:28px 0}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+strong{color:var(--ink)}
+@media(max-width:680px){.wrap{padding:20px 16px 48px}h1{font-size:24px}table{font-size:12px}}
+@media print{.wrap{max-width:none}}
+</style></head><body><div class="wrap"><h1>常用任务成本-质量对照表（公开版）</h1>
+<h2>常用任务成本-质量对照表（公开版 · 全量分层实测）</h2>
+<blockquote><p>数据采集：2026-12-28｜样本：<strong>112 个「模型版本 × 推理档位」组合 × 8 类任务 × 2 轮 = 1,792 条真实 CLI 调用</strong>｜判分：客观脚本自动核验，非主观打分</p></blockquote>
+<h3>一、三客户端全量总览（覆盖全部可用版本与档位）</h3>
+<table><thead><tr><th>客户端</th><th>组合数</th><th>样本</th><th>一次通过</th><th>均分(1-5)</th><th>均输入 tok</th><th>均输出 tok</th><th>缓存命中%</th><th>均耗时 s</th><th>总输入 tok</th></tr></thead><tbody><tr><td>claude</td><td>65</td><td>1040</td><td>98.0%</td><td>4.93</td><td>7553</td><td>1861</td><td>2.3</td><td>10.0</td><td>7855302</td></tr><tr><td>codex</td><td>36</td><td>576</td><td>83.0%</td><td>4.66</td><td>18500</td><td>122</td><td>37.4</td><td>21.4</td><td>10656226</td></tr><tr><td>agy</td><td>11</td><td>176</td><td>100.0%</td><td>4.99</td><td>5818</td><td>1197</td><td>4.5</td><td>17.1</td><td>1024052</td></tr></tbody></table>
+<blockquote><p>全量合计：1,792 条中 1,673 条一次通过（93.4%），平均质量分 4.85；单次输入 2,171–45,962 tok，合计输入 19,535,580 tok。</p><p>成本口径：按 <code>data/pricing.json</code> 中官方 / 公开聚合参考价逐版本计算，冲突与未核价版本标「未核价」，不参与成本排序；推理档位是否影响 API 单价未逐家核验，按同版本单价计。</p></blockquote>
+<h3>二、逐任务类型 × 三客户端（汇总全部版本与档位）</h3>
+<table><thead><tr><th>任务类型</th><th>claude 通过/均分/均输入</th><th>codex 通过/均分/均输入</th><th>agy 通过/均分/均输入</th></tr></thead><tbody><tr><td>单次 bug 定位与修复（单文件）</td><td>100% / 5.00 / 7367 tok</td><td>100% / 5.00 / 18449 tok</td><td>100% / 5.00 / 5785 tok</td></tr><tr><td>跨文件重构（10–20 文件）</td><td>100% / 5.00 / 7452 tok</td><td>100% / 5.00 / 18501 tok</td><td>100% / 5.00 / 6039 tok</td></tr><tr><td>单元测试生成与补全</td><td>88% / 4.54 / 7714 tok</td><td>11% / 3.22 / 18575 tok</td><td>100% / 4.95 / 5625 tok</td></tr><tr><td>代码审查 / PR Review</td><td>100% / 5.00 / 7396 tok</td><td>53% / 4.06 / 18445 tok</td><td>100% / 5.00 / 5784 tok</td></tr><tr><td>技术方案设计与文档撰写</td><td>100% / 5.00 / 7395 tok</td><td>100% / 4.99 / 18607 tok</td><td>100% / 5.00 / 5606 tok</td></tr><tr><td>长上下文代码库问答（轻量基准）</td><td>99% / 4.98 / 7585 tok</td><td>100% / 5.00 / 18655 tok</td><td>100% / 5.00 / 5956 tok</td></tr><tr><td>多步 Agent 任务（修复+测试+迭代）</td><td>99% / 4.98 / 7734 tok</td><td>100% / 5.00 / 18396 tok</td><td>100% / 5.00 / 5788 tok</td></tr><tr><td>批量数据清洗脚本</td><td>97% / 4.94 / 7782 tok</td><td>100% / 5.00 / 18375 tok</td><td>100% / 5.00 / 5963 tok</td></tr></tbody></table>
+<h3>三、质量达标且已核价的最低参考成本 Top 10（按版本 × 档位）</h3>
+<p>（筛选条件：一次通过 ≥ 75%、均分 ≥ 4；未核价版本不进入排序）</p>
+<table><thead><tr><th>客户端 / 模型版本 / 档位</th><th>样本</th><th>一次通过</th><th>均分</th><th>均输入 tok</th><th>均输出 tok</th><th>官方参考成本($)</th></tr></thead><tbody><tr><td>agy / gemini-4-hydrogen / low</td><td>16</td><td>100%</td><td>5.00</td><td>5990</td><td>320</td><td>$0.01138</td></tr><tr><td>agy / gemini-4-hydrogen / medium</td><td>16</td><td>100%</td><td>5.00</td><td>5990</td><td>546</td><td>$0.01308</td></tr><tr><td>codex / gpt-6.1-terra / medium</td><td>16</td><td>75%</td><td>4.50</td><td>17980</td><td>67</td><td>$0.01462</td></tr><tr><td>agy / gemini-4-hydrogen / high</td><td>16</td><td>100%</td><td>5.00</td><td>5990</td><td>816</td><td>$0.01510</td></tr><tr><td>codex / gpt-6.1-terra / high</td><td>16</td><td>75%</td><td>4.50</td><td>18189</td><td>85</td><td>$0.01586</td></tr><tr><td>codex / gpt-5.6-terra / high</td><td>16</td><td>75%</td><td>4.50</td><td>18065</td><td>96</td><td>$0.01675</td></tr><tr><td>codex / gpt-6.1-terra / low</td><td>16</td><td>81%</td><td>4.62</td><td>18593</td><td>61</td><td>$0.01682</td></tr><tr><td>codex / gpt-6.1-terra / xhigh</td><td>16</td><td>81%</td><td>4.62</td><td>17674</td><td>97</td><td>$0.01685</td></tr><tr><td>codex / gpt-5.6-terra / xhigh</td><td>16</td><td>81%</td><td>4.62</td><td>18065</td><td>119</td><td>$0.01702</td></tr><tr><td>claude / claude-sonnet-5-6 / xhigh</td><td>16</td><td>88%</td><td>4.50</td><td>4320</td><td>849</td><td>$0.01713</td></tr></tbody></table>
+<h3>四、全量实测的关键发现</h3>
+<ol><li><strong>固定启动开销是最大变量</strong>：单次输入 2,171–45,962 tok（均值 10,902），题目本身仅数百 token；合计 19,535,580 tok 绝大多数来自 CLI 启动注入的系统提示、工具定义与上下文。最早只测一句 <code>Reply with exactly: OK</code>，<code>codex exec</code> 记了 18,584 tokens。</li><li><strong>同一版本不同档位的输入开销并不单调</strong>：如 <code>agy / gemini-4-carbon</code> 的三档均输入相差 1.31 倍（4,573 → 5,990 tok）；档位与固定开销的影响常大于换模型版本。</li><li><strong>质量达标前提下，最低已核价参考成本为 <code>agy / gemini-4-hydrogen / low</code> $0.01138/次</strong>（一次通过 100%、均分 5.00）；完整前沿见 <code>output/成本-质量前沿-全量.md</code>。</li><li><strong>缓存复用差异显著</strong>：部分组合缓存命中明显高于均值，而冷启动新会话缓存读取为 0（<code>claude</code> 存在大量缓存写入但新会话未复用）。</li><li><strong>可用性边界已实测锁定</strong>：134 个目录组合中 112 个可用、22 个不可用（<code>gpt-6-luna</code> / <code>gpt-5.6-luna</code> 全档 <code>model_disabled</code>；<code>gemini-4-argon</code>、3.6–3.8 flash、3.1 pro 全档账户组 404），未对不可用组合编造数据。</li></ol>
+<h3>五、口径与局限</h3>
+<ul><li>评分对象为 <code>(模型版本, 推理强度, 任务类型)</code>，不再按 CLI 家族笼统排名；<code>一次通过</code> = 质量分 ≥ 4。</li><li>轻量客观任务，<strong>不含</strong> 272K+ 长上下文、真实大型代码库与多轮 Agent 迭代；结论需结合自身真实账单验证，不构成通用模型排名。</li><li>官方 / 公开聚合定价核验于 2026-12-28，未核价（10 个版本）与冲突（1 个版本）一律不进成本汇总；中转实际结算价以客户账单为准。</li><li>原始逐条数据：<code>data/tasks_v2*.jsonl</code>；完整按组合汇总：<code>output/成本-质量前沿-全量.md</code>；Top 摘要：<code>output/分层实测摘要.md</code>。</li></ul>
+</div></body></html>

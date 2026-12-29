@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 账单体检 · 免费看一次</title>
+<style>
+  :root{
+    --bg:#ffffff; --soft:#f4f7fb; --blue-soft:#e8f1fb; --line:#d7e2ef;
+    --ink:#1c2430; --muted:#5b6674; --primary:#1f4e79; --accent:#2b6cb0;
+    --ok:#1e6b4a; --ok-bg:#eaf6f0; --warn:#8a5a00; --warn-bg:#fdf5e6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    line-height:1.65;font-size:15px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px 64px}
+  .draft{background:var(--warn-bg);color:var(--warn);border-bottom:1px solid #ead9b5;
+    font-size:13px;text-align:center;padding:8px 16px}
+  header{padding:44px 0 32px;border-bottom:1px solid var(--line)}
+  .eyebrow{display:inline-block;background:var(--blue-soft);color:var(--primary);
+    font-size:12px;font-weight:600;letter-spacing:.04em;padding:4px 10px;border-radius:4px;margin-bottom:14px}
+  h1{font-size:34px;line-height:1.3;margin:0 0 12px;color:var(--ink);font-weight:700}
+  .sub{font-size:17px;color:var(--muted);margin:0;max-width:720px}
+  h2{font-size:21px;margin:40px 0 14px;padding-left:12px;border-left:3px solid var(--primary)}
+  h3{font-size:16px;margin:0 0 6px}
+  p{margin:0 0 12px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+  .card .num{font-size:26px;font-weight:700;color:var(--primary);line-height:1.2}
+  .card .lab{font-size:13px;color:var(--muted);margin-top:6px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;background:var(--bg)}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;font-size:14px}
+  th{background:var(--blue-soft);color:var(--primary);font-weight:600}
+  .tag{display:inline-block;background:var(--blue-soft);color:var(--primary);
+    font-size:12px;padding:2px 8px;border-radius:4px;font-weight:600}
+  .tag.high{background:var(--ok-bg);color:var(--ok)}
+  .box{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:16px 0}
+  ul{margin:8px 0 0;padding-left:20px}
+  li{margin-bottom:6px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .cta{background:var(--blue-soft);border:1px solid #bcd4ee;border-radius:10px;
+    padding:28px 30px;margin-top:36px;text-align:center}
+  .cta h2{border:none;padding:0;margin:0 0 8px;font-size:24px}
+  .cta p{color:var(--muted);margin-bottom:18px}
+  button,.btn{display:inline-block;background:var(--primary);color:#fff;border:none;border-radius:6px;
+    font-size:16px;font-weight:600;padding:12px 28px;cursor:pointer;font-family:inherit;text-decoration:none}
+  button:hover,.btn:hover{background:#163c5e;text-decoration:none}
+  #ctaMsg{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+  .foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted)}
+  code{background:var(--soft);border:1px solid var(--line);padding:1px 5px;border-radius:3px;font-size:13px}
+  @media(max-width:680px){.cards{grid-template-columns:1fr}h1{font-size:26px}.wrap{padding:0 16px 48px}}
+  @media print{.draft,.cta .btn{display:none}header{padding-top:10px}}
+</style>
+</head>
+<body>
+<div class="draft">开源工具可直接下载本地自测（账单不上传）；人工深度体检为付费服务，价格见下方「服务与报价」</div>
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">AI 账单体检 · 先省出钱，再谈改造</span>
+  <h1>把 AI API 账单里能复算的浪费，一条条找出来</h1>
+  <p class="sub">不需要换工具、不需要上培训课。给我一份脱敏后的 token 汇总，我出一份逐项可复算的体检报告：哪几类调用在白烧钱、预计每月能省多少、该怎么改。</p>
+  <div class="cards">
+    <div class="card"><div class="num">1,792 条</div><div class="lab">全量分层实测样本 · 112 个「版本 × 档位」组合 × 8 类任务 × 2 轮</div></div>
+    <div class="card"><div class="num">18,584</div><div class="lab">一句「OK」在 codex exec 记下的输入 tokens</div></div>
+    <div class="card"><div class="num">7 类</div><div class="lab">可复算的异常计费规则，逐项给节省额</div></div>
+  </div>
+</header>
+
+<h2>能帮你省什么</h2>
+<p>每一条都按你自己的输入数据复算，可追溯到具体行或聚合区间；不可计算的一律标注「不可计算」，不混入节省汇总。</p>
+<table>
+  <thead><tr><th style="width:24%">异常类型</th><th>典型症状</th><th style="width:16%">置信度</th></tr></thead>
+  <tbody>
+    <tr><td>长上下文加价</td><td>单次输入超过 272K，整段会话输入×2、输出×1.5；拆分会话或裁剪上下文即可规避</td><td><span class="tag high">高</span></td></tr>
+    <tr><td>重复重试</td><td>同一请求失败后反复重发，每次都全额计费</td><td><span class="tag high">高</span></td></tr>
+    <tr><td>该走 Batch 没走</td><td>离线批量清洗、批处理任务按实时价结算，可省约 50%</td><td><span class="tag high">高</span></td></tr>
+    <tr><td>缓存低命中</td><td>稳定前缀反复发送却几乎不命中缓存，输入成本长期偏高</td><td><span class="tag">中</span></td></tr>
+    <tr><td>旗舰档用于简单任务</td><td>高单价模型承担短输出、轻量修复，按任务分流到均衡档</td><td><span class="tag">中</span></td></tr>
+    <tr><td>缓存写入浪费</td><td>短会话或超有效期仍写缓存，写入价反超常规输入</td><td><span class="tag">中</span></td></tr>
+    <tr><td>输出冗余</td><td>同类任务中个别请求输出远超 P90，拉高输出账单</td><td><span class="tag">低</span></td></tr>
+  </tbody>
+</table>
+<p>汇总分<strong>保守 / 中性 / 乐观</strong>三档（分别只用高置信度、高+中、全部规则），并附「需人工确认的业务约束」清单；能否落地执行以你的业务约束为准。</p>
+
+<h2>你会拿到什么</h2>
+<div class="box">
+  <ul>
+    <li><strong>账单概览</strong>：周期、请求数、总 token、总费用、按模型与任务分布</li>
+    <li><strong>异常项清单</strong>：按预计月节省额降序，每项给出基数、节省额与剩余基数</li>
+    <li><strong>路由改造方案</strong>：任务类型 → 推荐档位、缓存策略、Batch 策略、上下文裁剪规则</li>
+    <li><strong>30 天收益预测</strong>：改造成本与回本周期</li>
+    <li><strong>口径与免责</strong>：定价核验日期、中转加价假设、质量风险提示</li>
+  </ul>
+</div>
+
+<h2>需要你提供什么</h2>
+<p>最少需要：<code>模型版本</code>、<code>输入 tokens</code>、<code>输出 tokens</code>（建议再加 <code>推理档位</code>、<code>缓存命中 tokens</code>、费用、账单周期与逐请求明细）。<strong>只有聚合汇总时</strong>，仅做总量分布与月折算估算，单次阈值类规则会跳过并标注「低置信度」；<strong>逐请求明细</strong>可检出规则子集，具体取决于缓存写入量、时间戳与同前缀历史样本等字段是否齐备。</p>
+<p>支持 OpenAI 官方 usage CSV、第三方中转账单 CSV / TSV，或按模板手工汇总。字段说明与脱敏步骤见 <a href="账单提交清单.html">《账单提交清单》</a>；分层实测依据见 <a href="分层实测摘要.html">《分层实测摘要（112 个版本×档位组合）》</a>；附表见 <a href="对照表-公开版.html">《常用任务成本-质量对照表（公开版）》</a>。</p>
+
+<h2>隐私承诺</h2>
+<div class="box">
+  <ul>
+    <li>原始账单<strong>不进入任何公开产物</strong>，不用于案例，不对外转发；</li>
+    <li>只保留脱敏聚合结果与必要样例行，交付后可按你的要求删除留存；</li>
+    <li>静态分析优先在本地完成，不上传 prompt 或代码内容；</li>
+    <li>需要删除的字段清单：API Key、客户名、邮箱、IP、request_id、prompt 原文、代码片段、文件名。</li>
+  </ul>
+</div>
+
+<h2>服务与报价</h2>
+<p>工具完全开源、可本地免费复算；需要人工逐项核对、按你的真实单价重算并给改造方案的，按下面三档选择。</p>
+<table>
+  <thead><tr><th style="width:20%">档位</th><th style="width:15%">价格</th><th>交付内容</th><th style="width:14%">时效</th></tr></thead>
+  <tbody>
+    <tr><td><strong>自助体检</strong></td><td>¥0</td><td>下载离线体检工具与公开对照表，按《账单提交清单》本地复算，账单不出本机</td><td>即时</td></tr>
+    <tr><td><strong>单次深度体检</strong></td><td><strong>¥199 / 份</strong></td><td>7 类规则逐项复算报告（保守 / 中性 / 乐观三档节省）+ 任务级路由改造方案 + 30 天收益预测 + 一次 30 分钟答疑</td><td>24 小时内</td></tr>
+    <tr><td><strong>月度优化托管</strong></td><td><strong>¥599 / 月</strong></td><td>每月脱敏账单复算 + 路由配置调优 + 新增异常预警 + 月末效果复盘</td><td>按月</td></tr>
+  </tbody>
+</table>
+<p>范围：OpenAI / Claude / Gemini 官方或第三方中转脱敏账单（仅模型版本、token、费用、时间与脱敏标识，<strong>不收 prompt 与代码原文</strong>）。节省额为按输入数据复算的估算值，执行前须确认业务约束；首单可按实际账单单价复核后再定改造顺序。</p>
+
+<div class="cta">
+  <h2>先免费自测，再决定要不要付费</h2>
+  <p>下载工具本地跑一遍；需要人工深度报告，先咨询流程与交付范围，确认后私聊传脱敏账单。</p>
+  <a class="btn" href="https://github.com/donglrd/ai-billing-audit/issues/new?title=%E8%B4%A6%E5%8D%95%E4%BD%93%E6%A3%80%E6%9C%8D%E5%8A%A1%E5%92%A8%E8%AF%A2">咨询服务与下单方式</a>
+  <div id="ctaMsg">注意：公开 Issue 仅用于咨询报价与流程，<strong>请勿在 Issue 中上传账单或留下敏感信息</strong>。</div>
+</div>
+
+<p class="foot">
+  定价核验日期：2026-12-29（OpenAI / Google 官方定价页，Claude 为第三方聚合价；汇率 ¥7.2 = $1）。第三方中转单价为量级参考，非官方授权价；>272K 输入×2、输出×1.5 是否同步适用以实际账单为准。<br>
+  实测局限：1,792 条轻量基准（112 个「版本 × 档位」组合），不含 272K+ 长上下文、真实大型代码库与多轮 Agent 迭代；结论需结合真实账单验证，不构成通用模型排名。
+</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,860 @@
+日期,客户端,模型版本,推理档位,模型ID,任务类型,输入tok,输出tok,缓存命中%,缓存写入tok,耗时s,一次通过,返工次数,质量分1-5,判定明细,轮次,状态
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,单次 bug 定位与修复（单文件）,3779,126,0.0,18686,19.3,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,跨文件重构（10–20 文件）,3793,852,0.0,18758,19.2,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,单元测试生成与补全,3779,1806,0.0,18689,20.3,1,0,5,关键词 3/3，断言/用例 13,1,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,代码审查 / PR Review,3777,948,0.0,18679,19.5,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,单次 bug 定位与修复（单文件）,16560,19,0.0,0,34.2,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,技术方案设计与文档撰写,4482,1824,0.0,20665,12.9,1,0,5,命中 4/4 组,1,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,长上下文代码库问答（轻量基准）,3827,312,0.0,18925,8.9,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,多步 Agent 任务（修复+测试+迭代）,3784,576,0.0,18713,8.9,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,批量数据清洗脚本,3779,72,0.0,18688,8.1,1,0,5,完全匹配,1,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,单次 bug 定位与修复（单文件）,5957,113,0.0,0,17.2,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,跨文件重构（10–20 文件）,16636,89,44.6,0,35.1,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,跨文件重构（10–20 文件）,6039,348,0.0,0,17.4,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,单元测试生成与补全,5969,346,0.0,0,15.8,1,0,5,关键词 3/3，断言/用例 8,1,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,代码审查 / PR Review,5956,592,0.0,0,18.0,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,单元测试生成与补全,16574,150,0.0,0,36.4,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,代码审查 / PR Review,16556,51,44.8,0,33.6,1,0,5,命中 2/2 组,1,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,单次 bug 定位与修复（单文件）,4478,126,0.0,20646,10.1,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,跨文件重构（10–20 文件）,3795,774,0.0,18957,9.9,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,单元测试生成与补全,3782,1086,0.0,18701,11.8,1,0,5,关键词 3/3，断言/用例 9,2,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,技术方案设计与文档撰写,5950,663,0.0,0,17.3,1,0,5,命中 4/4 组,1,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,代码审查 / PR Review,3778,960,0.0,18682,17.6,1,0,5,命中 2/2 组,2,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,长上下文代码库问答（轻量基准）,6128,167,0.0,0,17.7,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,多步 Agent 任务（修复+测试+迭代）,5960,137,0.0,0,16.1,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,批量数据清洗脚本,5963,195,0.0,0,17.3,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,技术方案设计与文档撰写,16556,131,0.0,0,29.2,1,0,5,命中 4/4 组,1,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,技术方案设计与文档撰写,3781,1932,0.0,18695,23.1,1,0,5,命中 4/4 组,2,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,长上下文代码库问答（轻量基准）,3827,228,0.0,18924,19.5,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,多步 Agent 任务（修复+测试+迭代）,3782,330,0.0,18702,18.8,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,low,claude-opus-5-6,批量数据清洗脚本,3779,72,0.0,18688,12.1,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,长上下文代码库问答（轻量基准）,16746,35,0.0,0,32.2,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,多步 Agent 任务（修复+测试+迭代）,16591,43,44.7,0,30.1,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,单次 bug 定位与修复（单文件）,5957,126,0.0,0,15.9,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,跨文件重构（10–20 文件）,6039,382,0.0,0,15.6,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,单元测试生成与补全,5969,379,0.0,0,16.8,1,0,5,关键词 3/3，断言/用例 10,2,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,批量数据清洗脚本,16594,15,44.7,0,35.1,1,0,5,完全匹配,1,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,单次 bug 定位与修复（单文件）,3779,126,0.0,18686,10.0,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,代码审查 / PR Review,5956,700,0.0,0,19.3,1,0,5,命中 2/2 组,2,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,跨文件重构（10–20 文件）,3793,618,0.0,18758,9.4,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,单元测试生成与补全,3782,1092,0.0,18701,12.0,1,0,5,关键词 3/3，断言/用例 9,1,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,代码审查 / PR Review,3778,942,0.0,18679,14.3,1,0,5,命中 2/2 组,1,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,技术方案设计与文档撰写,5950,764,0.0,0,18.8,1,0,5,命中 4/4 组,2,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,长上下文代码库问答（轻量基准）,6128,217,0.0,0,16.6,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,多步 Agent 任务（修复+测试+迭代）,5960,177,0.0,0,16.3,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-neon,low,gemini-4-neon-low,批量数据清洗脚本,5963,175,0.0,0,16.2,1,0,5,完全匹配,2,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,技术方案设计与文档撰写,3781,2010,0.0,18699,17.8,1,0,5,命中 4/4 组,1,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,长上下文代码库问答（轻量基准）,3827,336,0.0,18925,14.0,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,多步 Agent 任务（修复+测试+迭代）,3782,330,0.0,18702,11.6,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,批量数据清洗脚本,3779,72,0.0,18688,10.5,1,0,5,完全匹配,1,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,单次 bug 定位与修复（单文件）,5957,249,0.0,0,12.0,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,跨文件重构（10–20 文件）,6039,492,0.0,0,12.8,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,单元测试生成与补全,5969,908,0.0,0,14.4,1,0,5,关键词 3/3，断言/用例 10,1,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,代码审查 / PR Review,5956,813,0.0,0,14.2,1,0,5,命中 2/2 组,1,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,技术方案设计与文档撰写,5950,1145,0.0,0,16.3,1,0,5,命中 4/4 组,1,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,长上下文代码库问答（轻量基准）,6128,166,0.0,0,9.6,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,多步 Agent 任务（修复+测试+迭代）,5960,484,0.0,0,11.7,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,批量数据清洗脚本,5963,257,0.0,0,10.9,1,0,5,完全匹配,1,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,单次 bug 定位与修复（单文件）,5957,213,0.0,0,10.5,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,跨文件重构（10–20 文件）,6039,367,0.0,0,10.8,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,单元测试生成与补全,5969,472,0.0,0,11.7,1,0,5,关键词 3/3，断言/用例 9,2,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,代码审查 / PR Review,5956,1864,0.0,0,21.3,1,0,5,命中 2/2 组,2,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,技术方案设计与文档撰写,5950,967,0.0,0,16.1,1,0,5,命中 4/4 组,2,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,长上下文代码库问答（轻量基准）,6128,159,0.0,0,10.6,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,多步 Agent 任务（修复+测试+迭代）,5960,429,0.0,0,11.5,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-neon,medium,gemini-4-neon-medium,批量数据清洗脚本,5963,300,0.0,0,10.3,1,0,5,完全匹配,2,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,单次 bug 定位与修复（单文件）,5957,231,0.0,0,10.1,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,跨文件重构（10–20 文件）,6039,708,0.0,0,13.7,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,单元测试生成与补全,5969,751,0.0,0,12.3,1,0,5,关键词 3/3，断言/用例 10,1,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,代码审查 / PR Review,5956,1967,0.0,0,21.2,1,0,5,命中 2/2 组,1,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,技术方案设计与文档撰写,5950,1830,0.0,0,20.8,1,0,5,命中 4/4 组,1,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,长上下文代码库问答（轻量基准）,6128,337,0.0,0,11.0,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,多步 Agent 任务（修复+测试+迭代）,5960,418,0.0,0,11.7,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,批量数据清洗脚本,5963,357,0.0,0,12.1,1,0,5,完全匹配,1,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,单次 bug 定位与修复（单文件）,5957,185,0.0,0,11.4,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,跨文件重构（10–20 文件）,6039,582,0.0,0,17.8,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,单元测试生成与补全,5969,575,0.0,0,17.6,1,0,5,关键词 3/3，断言/用例 10,2,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,代码审查 / PR Review,5956,6162,0.0,0,50.8,1,0,5,命中 2/2 组,2,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,技术方案设计与文档撰写,5950,1394,0.0,0,20.1,1,0,5,命中 4/4 组,2,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,长上下文代码库问答（轻量基准）,6128,281,0.0,0,12.2,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,多步 Agent 任务（修复+测试+迭代）,5960,489,0.0,0,17.0,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-neon,high,gemini-4-neon-high,批量数据清洗脚本,5963,360,0.0,0,12.0,1,0,5,完全匹配,2,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,单次 bug 定位与修复（单文件）,5957,335,0.0,0,12.0,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,跨文件重构（10–20 文件）,6039,1452,0.0,0,21.8,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,单元测试生成与补全,5969,1310,0.0,0,18.7,1,0,5,关键词 3/3，断言/用例 10,1,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,代码审查 / PR Review,5956,5188,0.0,0,45.9,1,0,5,命中 2/2 组,1,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,技术方案设计与文档撰写,5950,6109,0.0,0,51.1,1,0,5,命中 4/4 组,1,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,长上下文代码库问答（轻量基准）,6128,291,0.0,0,14.4,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,多步 Agent 任务（修复+测试+迭代）,5960,463,0.0,0,15.3,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,批量数据清洗脚本,5963,444,0.0,0,14.9,1,0,5,完全匹配,1,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,单次 bug 定位与修复（单文件）,5957,361,0.0,0,15.5,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,跨文件重构（10–20 文件）,6039,1219,0.0,0,16.7,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,单元测试生成与补全,5969,651,0.0,0,13.1,1,0,5,关键词 3/3，断言/用例 10,2,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,代码审查 / PR Review,5956,12464,0.0,0,85.1,1,0,5,命中 2/2 组,2,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,技术方案设计与文档撰写,5950,8446,0.0,0,61.2,1,0,5,命中 4/4 组,2,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,长上下文代码库问答（轻量基准）,6128,397,0.0,0,11.0,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,多步 Agent 任务（修复+测试+迭代）,5960,699,0.0,0,13.1,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-neon,xhigh,gemini-4-neon-xhigh,批量数据清洗脚本,5963,530,0.0,0,12.7,1,0,5,完全匹配,2,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,单次 bug 定位与修复（单文件）,5957,26,0.0,0,10.7,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,跨文件重构（10–20 文件）,6039,121,0.0,0,11.1,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,单元测试生成与补全,5969,219,0.0,0,11.1,1,0,5,关键词 3/3，断言/用例 8,1,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,代码审查 / PR Review,5956,70,0.0,0,10.5,1,0,5,命中 2/2 组,1,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,技术方案设计与文档撰写,2171,257,100,0,11.9,1,0,5,命中 4/4 组,1,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,长上下文代码库问答（轻量基准）,6128,34,0.0,0,9.3,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,多步 Agent 任务（修复+测试+迭代）,5960,99,0.0,0,10.8,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,批量数据清洗脚本,5963,11,0.0,0,9.4,1,0,5,完全匹配,1,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,单次 bug 定位与修复（单文件）,2178,26,100,0,9.7,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,跨文件重构（10–20 文件）,6039,118,0.0,0,10.2,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,单元测试生成与补全,2190,203,100,0,11.1,1,0,5,关键词 3/3，断言/用例 8,2,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,代码审查 / PR Review,2177,66,100,0,11.8,1,0,5,命中 2/2 组,2,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,技术方案设计与文档撰写,5950,291,0.0,0,11.3,1,0,5,命中 4/4 组,2,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,长上下文代码库问答（轻量基准）,2349,44,100,0,9.8,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,多步 Agent 任务（修复+测试+迭代）,2181,103,100,0,10.4,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-carbon,low,gemini-4-carbon-low,批量数据清洗脚本,5963,11,0.0,0,9.5,1,0,5,完全匹配,2,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,单次 bug 定位与修复（单文件）,5957,191,0.0,0,11.3,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,跨文件重构（10–20 文件）,6039,315,0.0,0,12.3,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,单元测试生成与补全,5969,679,0.0,0,14.5,1,0,5,关键词 3/3，断言/用例 7,1,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,代码审查 / PR Review,5956,3360,0.0,0,34.3,1,0,5,命中 2/2 组,1,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,技术方案设计与文档撰写,5950,1304,0.0,0,21.8,1,0,5,命中 4/4 组,1,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,长上下文代码库问答（轻量基准）,6128,122,0.0,0,10.0,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,多步 Agent 任务（修复+测试+迭代）,5960,99,0.0,0,11.5,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,批量数据清洗脚本,5963,204,0.0,0,12.2,1,0,5,完全匹配,1,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,单次 bug 定位与修复（单文件）,5957,323,0.0,0,12.7,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,跨文件重构（10–20 文件）,6039,689,0.0,0,14.5,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,单元测试生成与补全,2190,371,100,0,20.3,1,0,5,关键词 3/3，断言/用例 10,2,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,代码审查 / PR Review,5956,1144,0.0,0,20.6,1,0,5,命中 2/2 组,2,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,技术方案设计与文档撰写,2171,2055,100,0,26.3,1,0,5,命中 4/4 组,2,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,长上下文代码库问答（轻量基准）,6128,205,0.0,0,10.5,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,多步 Agent 任务（修复+测试+迭代）,5960,338,0.0,0,12.5,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-carbon,medium,gemini-4-carbon-medium,批量数据清洗脚本,5963,151,0.0,0,10.4,1,0,5,完全匹配,2,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,单次 bug 定位与修复（单文件）,5957,441,0.0,0,13.5,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,跨文件重构（10–20 文件）,6039,2895,0.0,0,43.8,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,单元测试生成与补全,5969,1539,0.0,0,21.4,1,1,4,关键词 3/3，断言/用例 7,1,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,代码审查 / PR Review,5956,9801,0.0,0,93.2,1,0,5,命中 2/2 组,1,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,技术方案设计与文档撰写,5950,8998,0.0,0,90.6,1,0,5,命中 4/4 组,1,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,长上下文代码库问答（轻量基准）,6128,628,0.0,0,14.3,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,多步 Agent 任务（修复+测试+迭代）,5960,841,0.0,0,17.6,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,批量数据清洗脚本,5963,911,0.0,0,17.3,1,0,5,完全匹配,1,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,单次 bug 定位与修复（单文件）,5957,560,0.0,0,15.4,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,跨文件重构（10–20 文件）,6039,2191,0.0,0,29.4,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,单元测试生成与补全,5969,1355,0.0,0,20.0,1,0,5,关键词 3/3，断言/用例 10,2,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,代码审查 / PR Review,5956,10798,0.0,0,102.0,1,0,5,命中 2/2 组,2,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,技术方案设计与文档撰写,5950,9798,0.0,0,99.3,1,0,5,命中 4/4 组,2,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,长上下文代码库问答（轻量基准）,6128,551,0.0,0,13.7,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,多步 Agent 任务（修复+测试+迭代）,5960,905,0.0,0,16.9,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-carbon,high,gemini-4-carbon-high,批量数据清洗脚本,5963,911,0.0,0,17.2,1,0,5,完全匹配,2,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,单次 bug 定位与修复（单文件）,5957,110,0.0,0,8.2,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,跨文件重构（10–20 文件）,6039,281,0.0,0,8.7,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,单元测试生成与补全,5969,282,0.0,0,8.7,1,0,5,关键词 3/3，断言/用例 8,1,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,代码审查 / PR Review,5956,976,0.0,0,11.9,1,0,5,命中 2/2 组,1,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,技术方案设计与文档撰写,5950,697,0.0,0,10.5,1,0,5,命中 4/4 组,1,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,长上下文代码库问答（轻量基准）,6128,115,0.0,0,8.5,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,多步 Agent 任务（修复+测试+迭代）,5960,196,0.0,0,8.7,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,批量数据清洗脚本,5963,209,0.0,0,8.9,1,0,5,完全匹配,1,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,单次 bug 定位与修复（单文件）,5957,133,0.0,0,8.0,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,跨文件重构（10–20 文件）,6039,309,0.0,0,9.0,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,单元测试生成与补全,5969,362,0.0,0,8.8,1,0,5,关键词 3/3，断言/用例 10,2,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,代码审查 / PR Review,5956,341,0.0,0,8.9,1,0,5,命中 2/2 组,2,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,技术方案设计与文档撰写,5950,652,0.0,0,10.5,1,0,5,命中 4/4 组,2,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,长上下文代码库问答（轻量基准）,6128,98,0.0,0,8.3,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,多步 Agent 任务（修复+测试+迭代）,5960,178,0.0,0,8.8,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-hydrogen,low,gemini-4-hydrogen-low,批量数据清洗脚本,5963,173,0.0,0,8.4,1,0,5,完全匹配,2,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,单次 bug 定位与修复（单文件）,5957,230,0.0,0,8.8,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,跨文件重构（10–20 文件）,6039,561,0.0,0,9.7,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,单元测试生成与补全,5969,614,0.0,0,10.1,1,0,5,关键词 3/3，断言/用例 10,1,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,代码审查 / PR Review,5956,1331,0.0,0,13.1,1,0,5,命中 2/2 组,1,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,技术方案设计与文档撰写,5950,771,0.0,0,11.0,1,0,5,命中 4/4 组,1,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,长上下文代码库问答（轻量基准）,6128,300,0.0,0,9.0,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,多步 Agent 任务（修复+测试+迭代）,5960,491,0.0,0,9.5,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,批量数据清洗脚本,5963,292,0.0,0,8.5,1,0,5,完全匹配,1,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,单次 bug 定位与修复（单文件）,5957,198,0.0,0,8.8,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,跨文件重构（10–20 文件）,6039,489,0.0,0,9.3,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,单元测试生成与补全,5969,704,0.0,0,9.9,1,0,5,关键词 3/3，断言/用例 10,2,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,代码审查 / PR Review,5956,1060,0.0,0,11.9,1,0,5,命中 2/2 组,2,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,技术方案设计与文档撰写,5950,1106,0.0,0,12.4,1,0,5,命中 4/4 组,2,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,长上下文代码库问答（轻量基准）,6128,178,0.0,0,8.3,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,多步 Agent 任务（修复+测试+迭代）,5960,257,0.0,0,8.3,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-hydrogen,medium,gemini-4-hydrogen-medium,批量数据清洗脚本,5963,155,0.0,0,8.2,1,0,5,完全匹配,2,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,单次 bug 定位与修复（单文件）,5957,442,0.0,0,9.4,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,跨文件重构（10–20 文件）,6039,650,0.0,0,10.2,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,单元测试生成与补全,5969,657,0.0,0,10.2,1,0,5,关键词 3/3，断言/用例 10,1,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,代码审查 / PR Review,5956,1822,0.0,0,15.3,1,0,5,命中 2/2 组,1,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,技术方案设计与文档撰写,5950,1071,0.0,0,12.3,1,0,5,命中 4/4 组,1,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,长上下文代码库问答（轻量基准）,6128,338,0.0,0,9.3,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,多步 Agent 任务（修复+测试+迭代）,5960,846,0.0,0,11.2,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,批量数据清洗脚本,5963,361,0.0,0,9.1,1,0,5,完全匹配,1,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,单次 bug 定位与修复（单文件）,5957,221,0.0,0,9.1,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,跨文件重构（10–20 文件）,6039,639,0.0,0,10.1,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,单元测试生成与补全,5969,845,0.0,0,11.8,1,0,5,关键词 3/3，断言/用例 10,2,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,代码审查 / PR Review,5956,2955,0.0,0,19.9,1,0,5,命中 2/2 组,2,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,技术方案设计与文档撰写,5950,1133,0.0,0,13.0,1,0,5,命中 4/4 组,2,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,长上下文代码库问答（轻量基准）,6128,236,0.0,0,8.8,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,多步 Agent 任务（修复+测试+迭代）,5960,485,0.0,0,9.6,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-hydrogen,high,gemini-4-hydrogen-high,批量数据清洗脚本,5963,349,0.0,0,9.2,1,0,5,完全匹配,2,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,单次 bug 定位与修复（单文件）,5957,1173,0.0,0,13.6,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,跨文件重构（10–20 文件）,6039,1640,0.0,0,14.2,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,单元测试生成与补全,5969,2047,0.0,0,16.1,1,0,5,关键词 3/3，断言/用例 10,1,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,代码审查 / PR Review,5956,5884,0.0,0,31.8,1,0,5,命中 2/2 组,1,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,技术方案设计与文档撰写,5950,4622,0.0,0,28.4,1,0,5,命中 4/4 组,1,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,长上下文代码库问答（轻量基准）,6128,924,0.0,0,12.2,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,多步 Agent 任务（修复+测试+迭代）,5960,1300,0.0,0,13.0,1,0,5,断言通过,1,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,批量数据清洗脚本,5963,755,0.0,0,10.6,1,0,5,完全匹配,1,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,单次 bug 定位与修复（单文件）,5957,2076,0.0,0,17.1,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,跨文件重构（10–20 文件）,6039,3717,0.0,0,23.0,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,单元测试生成与补全,5969,2278,0.0,0,16.7,1,0,5,关键词 3/3，断言/用例 10,2,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,代码审查 / PR Review,5956,8267,0.0,0,41.7,1,0,5,命中 2/2 组,2,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,技术方案设计与文档撰写,5950,8510,0.0,0,44.2,1,0,5,命中 4/4 组,2,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,长上下文代码库问答（轻量基准）,6128,649,0.0,0,10.3,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,多步 Agent 任务（修复+测试+迭代）,5960,1141,0.0,0,12.6,1,0,5,断言通过,2,ok
+2026-12-28,agy,gemini-4-hydrogen,xhigh,gemini-4-hydrogen-xhigh,批量数据清洗脚本,5963,582,0.0,0,10.0,1,0,5,完全匹配,2,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,单次 bug 定位与修复（单文件）,4478,126,0.0,20646,9.2,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,跨文件重构（10–20 文件）,3740,768,0.0,20876,10.4,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,单元测试生成与补全,4481,1074,0.0,20661,11.8,1,0,5,关键词 3/3，断言/用例 9,2,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,代码审查 / PR Review,4477,1092,0.0,20641,12.1,1,0,5,命中 2/2 组,2,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,技术方案设计与文档撰写,3782,1998,0.0,18700,18.2,1,0,5,命中 4/4 组,2,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,长上下文代码库问答（轻量基准）,3827,336,0.0,18925,15.0,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,多步 Agent 任务（修复+测试+迭代）,3782,342,0.0,18700,13.8,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,medium,claude-opus-5-6,批量数据清洗脚本,3779,72,0.0,18688,12.8,1,0,5,完全匹配,2,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,单次 bug 定位与修复（单文件）,4478,126,0.0,20646,8.2,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,跨文件重构（10–20 文件）,4491,1188,0.0,20704,8.1,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,单元测试生成与补全,4482,1254,0.0,20663,8.4,1,0,5,关键词 3/3，断言/用例 11,1,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,代码审查 / PR Review,4477,966,0.0,20642,9.1,1,0,5,命中 2/2 组,1,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,技术方案设计与文档撰写,4483,2052,0.0,20667,12.1,1,0,5,命中 4/4 组,1,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,长上下文代码库问答（轻量基准）,4529,234,0.0,20882,7.4,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,多步 Agent 任务（修复+测试+迭代）,4481,330,0.0,20662,7.4,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,批量数据清洗脚本,3779,72,0.0,18688,8.5,1,0,5,完全匹配,1,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,单次 bug 定位与修复（单文件）,3779,126,0.0,18686,10.2,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,跨文件重构（10–20 文件）,3793,774,0.0,18754,10.3,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,单元测试生成与补全,3734,1464,0.0,20838,10.9,1,0,5,关键词 3/3，断言/用例 13,2,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,代码审查 / PR Review,3777,1158,0.0,18675,10.3,1,0,5,命中 2/2 组,2,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,技术方案设计与文档撰写,4478,1806,0.0,20459,12.1,1,0,5,命中 4/4 组,2,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,长上下文代码库问答（轻量基准）,4529,336,0.0,20882,8.5,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,多步 Agent 任务（修复+测试+迭代）,4481,330,0.0,20662,7.4,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,high,claude-opus-5-6,批量数据清洗脚本,4478,72,0.0,20648,6.9,1,0,5,完全匹配,2,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,单次 bug 定位与修复（单文件）,3779,126,0.0,18688,7.0,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,跨文件重构（10–20 文件）,3793,774,0.0,18756,9.0,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,单元测试生成与补全,3782,1308,0.0,18701,10.2,1,0,5,关键词 3/3，断言/用例 10,1,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,代码审查 / PR Review,3778,912,0.0,18683,10.4,1,0,5,命中 2/2 组,1,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,技术方案设计与文档撰写,3783,1836,0.0,18709,12.1,1,0,5,命中 4/4 组,1,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,长上下文代码库问答（轻量基准）,4530,228,0.0,20884,9.1,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,多步 Agent 任务（修复+测试+迭代）,3782,330,0.0,18704,9.1,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,批量数据清洗脚本,3780,72,0.0,18689,8.1,1,0,5,完全匹配,1,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,单次 bug 定位与修复（单文件）,4478,126,0.0,20648,8.1,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,跨文件重构（10–20 文件）,3794,618,0.0,18759,8.9,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,单元测试生成与补全,3782,1296,0.0,18703,8.9,1,0,5,关键词 3/3，断言/用例 10,2,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,代码审查 / PR Review,4476,1050,0.0,20638,10.6,1,0,5,命中 2/2 组,2,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,技术方案设计与文档撰写,3784,1956,0.0,18713,12.7,1,0,5,命中 4/4 组,2,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,长上下文代码库问答（轻量基准）,3828,324,0.0,18927,10.9,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,多步 Agent 任务（修复+测试+迭代）,3785,576,0.0,18714,10.4,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,xhigh,claude-opus-5-6,批量数据清洗脚本,3780,72,0.0,18689,8.5,1,0,5,完全匹配,2,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,单次 bug 定位与修复（单文件）,3725,126,0.0,20606,11.3,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,跨文件重构（10–20 文件）,3793,774,0.0,18754,10.9,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,单元测试生成与补全,3782,1080,0.0,18702,11.3,1,0,5,关键词 3/3，断言/用例 9,1,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,代码审查 / PR Review,3777,936,0.0,18675,11.7,1,0,5,命中 2/2 组,1,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,技术方案设计与文档撰写,3782,1812,0.0,18702,12.6,1,0,5,命中 4/4 组,1,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,长上下文代码库问答（轻量基准）,3827,336,0.0,18925,10.0,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,多步 Agent 任务（修复+测试+迭代）,3782,330,0.0,18702,9.4,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,批量数据清洗脚本,3779,72,0.0,18688,9.1,1,0,5,完全匹配,1,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,单次 bug 定位与修复（单文件）,3779,126,0.0,18686,11.4,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,跨文件重构（10–20 文件）,3793,774,0.0,18754,11.5,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,单元测试生成与补全,3782,1074,0.0,18701,11.6,1,0,5,关键词 3/3，断言/用例 9,2,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,代码审查 / PR Review,3777,936,0.0,18677,14.5,1,0,5,命中 2/2 组,2,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,技术方案设计与文档撰写,3781,1866,0.0,18698,15.4,1,0,5,命中 4/4 组,2,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,长上下文代码库问答（轻量基准）,3827,336,0.0,18925,9.6,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,多步 Agent 任务（修复+测试+迭代）,3782,330,0.0,18702,9.9,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-opus-5-6,max,claude-opus-5-6,批量数据清洗脚本,3779,72,0.0,18688,12.7,1,0,5,完全匹配,2,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,单次 bug 定位与修复（单文件）,3625,126,0.0,28351,9.3,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,跨文件重构（10–20 文件）,3635,570,0.0,28425,9.8,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,单元测试生成与补全,4338,5220,0.0,68878,21.9,1,1,4,关键词 3/3，断言/用例 16,1,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,代码审查 / PR Review,4297,828,0.0,30219,10.6,1,0,5,命中 2/2 组,1,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,技术方案设计与文档撰写,3627,1680,0.0,28362,12.4,1,0,5,命中 4/4 组,1,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,长上下文代码库问答（轻量基准）,3658,324,0.0,28606,9.8,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,多步 Agent 任务（修复+测试+迭代）,4303,330,0.0,30351,8.5,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,批量数据清洗脚本,3625,72,0.0,30424,8.2,1,0,5,完全匹配,1,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,单次 bug 定位与修复（单文件）,3625,126,0.0,28351,11.5,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,跨文件重构（10–20 文件）,4311,618,0.0,30410,9.5,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,单元测试生成与补全,7839,7362,100,28823,18.2,0,3,2,关键词 2/3，断言/用例 0,2,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,代码审查 / PR Review,3625,966,0.0,28348,11.9,1,0,5,命中 2/2 组,2,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,技术方案设计与文档撰写,3628,1926,0.0,28368,13.8,1,0,5,命中 4/4 组,2,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,长上下文代码库问答（轻量基准）,3658,336,0.0,28605,12.6,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,多步 Agent 任务（修复+测试+迭代）,3628,378,0.0,28368,10.5,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-sonnet-5-6,low,claude-sonnet-5-6,批量数据清洗脚本,3626,72,0.0,28352,7.8,1,0,5,完全匹配,2,ok
+2026-12-28,claude,claude-sonnet-5-6,medium,claude-sonnet-5-6,单次 bug 定位与修复（单文件）,3625,126,0.0,28351,8.8,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-sonnet-5-6,medium,claude-sonnet-5-6,跨文件重构（10–20 文件）,3635,654,0.0,28426,9.0,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-sonnet-5-6,medium,claude-sonnet-5-6,单元测试生成与补全,3674,2232,100,28720,14.0,0,4,1,关键词 1/3，断言/用例 0,1,ok
+2026-12-28,claude,claude-sonnet-5-6,medium,claude-sonnet-5-6,代码审查 / PR Review,4360,774,0.0,32619,9.9,1,0,5,命中 2/2 组,1,ok
+2026-12-28,claude,claude-sonnet-5-6,medium,claude-sonnet-5-6,技术方案设计与文档撰写,4361,2142,0.0,32627,12.8,1,0,5,命中 4/4 组,1,ok
+2026-12-28,claude,claude-sonnet-5-6,medium,claude-sonnet-5-6,长上下文代码库问答（轻量基准）,4336,234,0.0,30586,7.8,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,claude,claude-sonnet-5-6,medium,claude-sonnet-5-6,多步 Agent 任务（修复+测试+迭代）,4303,552,0.0,30352,7.2,1,0,5,断言通过,1,ok
+2026-12-28,claude,claude-sonnet-5-6,medium,claude-sonnet-5-6,批量数据清洗脚本,4361,72,0.0,36205,8.3,1,0,5,完全匹配,1,ok
+2026-12-28,claude,claude-sonnet-5-6,medium,claude-sonnet-5-6,单次 bug 定位与修复（单文件）,4300,126,0.0,30335,6.5,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-sonnet-5-6,medium,claude-sonnet-5-6,跨文件重构（10–20 文件）,4367,1272,0.0,36256,8.8,1,0,5,断言通过,2,ok
+2026-12-28,claude,claude-sonnet-5-6,medium,claude-sonnet-5-6,单元测试生成与补全,5724,33720,100,32948,13.1,0,3,2,关键词 2/3，断言/用例 0,2,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,单次 bug 定位与修复（单文件）,16566,19,44.8,0,29.0,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,跨文件重构（10–20 文件）,16649,89,23.8,0,40.2,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,单元测试生成与补全,16568,161,0.0,0,32.2,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,代码审查 / PR Review,16571,51,0.0,0,29.3,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,技术方案设计与文档撰写,16569,126,45.6,0,26.0,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,长上下文代码库问答（轻量基准）,16755,35,44.3,0,23.3,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,多步 Agent 任务（修复+测试+迭代）,16576,43,0.0,0,26.8,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.3-astra,low,gpt-6.3-astra,批量数据清洗脚本,16601,15,44.7,0,22.4,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,单次 bug 定位与修复（单文件）,16582,23,44.8,0,21.2,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,跨文件重构（10–20 文件）,16658,89,44.6,0,24.9,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,单元测试生成与补全,16581,192,44.8,0,26.6,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,代码审查 / PR Review,16585,47,0.0,0,24.0,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,技术方案设计与文档撰写,18107,131,0.0,0,25.4,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,长上下文代码库问答（轻量基准）,16775,35,0.0,0,22.2,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,多步 Agent 任务（修复+测试+迭代）,16592,43,44.7,0,26.6,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,批量数据清洗脚本,16594,15,44.7,0,24.9,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,单次 bug 定位与修复（单文件）,16608,19,0.0,0,23.1,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,跨文件重构（10–20 文件）,16673,89,0.0,0,25.6,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,单元测试生成与补全,16574,149,44.8,0,31.6,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,代码审查 / PR Review,16566,53,44.8,0,27.3,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,技术方案设计与文档撰写,16556,130,44.8,0,24.8,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,长上下文代码库问答（轻量基准）,16768,35,44.3,0,27.3,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,多步 Agent 任务（修复+测试+迭代）,16589,43,44.8,0,24.4,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.3-astra,medium,gpt-6.3-astra,批量数据清洗脚本,16601,15,44.7,0,29.1,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,单次 bug 定位与修复（单文件）,16582,19,44.8,0,23.2,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,跨文件重构（10–20 文件）,16649,117,45.4,0,26.8,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,单元测试生成与补全,16568,229,45.6,0,27.0,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,代码审查 / PR Review,16586,52,44.8,0,24.0,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,技术方案设计与文档撰写,16584,334,44.8,0,29.1,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,长上下文代码库问答（轻量基准）,18341,35,0.0,0,22.8,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,多步 Agent 任务（修复+测试+迭代）,16605,65,45.5,0,25.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,批量数据清洗脚本,16602,15,44.7,0,21.9,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,单次 bug 定位与修复（单文件）,18247,19,0.0,0,20.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,跨文件重构（10–20 文件）,18330,105,21.6,0,23.4,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,单元测试生成与补全,18261,213,0.0,0,23.9,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,代码审查 / PR Review,18193,84,0.0,0,22.6,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,技术方案设计与文档撰写,18249,131,0.0,0,23.8,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,长上下文代码库问答（轻量基准）,18433,35,0.0,0,24.2,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,多步 Agent 任务（修复+测试+迭代）,16617,43,44.7,0,22.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.3-astra,high,gpt-6.3-astra,批量数据清洗脚本,16594,15,44.7,0,21.0,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,单次 bug 定位与修复（单文件）,18247,37,21.7,0,21.3,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,跨文件重构（10–20 文件）,18330,161,21.6,0,22.8,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,单元测试生成与补全,18261,291,0.0,0,24.0,1,0,5,关键词 3/3，断言/用例 7,1,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,代码审查 / PR Review,18151,435,0.0,0,26.5,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,技术方案设计与文档撰写,18256,648,0.0,0,27.1,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,长上下文代码库问答（轻量基准）,18341,35,0.0,0,21.1,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,多步 Agent 任务（修复+测试+迭代）,18263,85,21.7,0,21.3,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,批量数据清洗脚本,18259,29,0.0,0,22.3,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,单次 bug 定位与修复（单文件）,18247,43,0.0,0,19.9,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,跨文件重构（10–20 文件）,18323,239,0.0,0,23.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,单元测试生成与补全,18261,216,21.7,0,23.4,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,代码审查 / PR Review,18224,311,0.0,0,24.0,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,技术方案设计与文档撰写,18249,438,0.0,0,25.5,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,长上下文代码库问答（轻量基准）,18433,35,0.0,0,20.8,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,多步 Agent 任务（修复+测试+迭代）,18263,153,21.7,0,22.8,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.3-astra,xhigh,gpt-6.3-astra,批量数据清洗脚本,16732,15,44.4,0,21.3,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,单次 bug 定位与修复（单文件）,18185,19,50.0,0,26.2,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,跨文件重构（10–20 文件）,18303,91,49.7,0,23.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,单元测试生成与补全,19856,126,52.9,0,23.6,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,代码审查 / PR Review,19831,64,20.0,0,22.9,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,技术方案设计与文档撰写,19844,107,20.0,0,22.9,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,长上下文代码库问答（轻量基准）,18394,40,49.4,0,23.6,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,多步 Agent 任务（修复+测试+迭代）,19858,56,98.6,0,21.3,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,批量数据清洗脚本,19828,15,52.9,0,20.7,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,单次 bug 定位与修复（单文件）,18170,19,50.0,0,20.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,跨文件重构（10–20 文件）,19911,91,52.7,0,23.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,单元测试生成与补全,19849,124,20.0,0,23.1,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,代码审查 / PR Review,18166,61,50.0,0,23.4,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,技术方案设计与文档撰写,19837,118,20.0,0,21.9,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,长上下文代码库问答（轻量基准）,19998,41,19.8,0,21.0,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,多步 Agent 任务（修复+测试+迭代）,18270,59,49.7,0,20.6,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-astra,low,gpt-6.2-astra,批量数据清洗脚本,19828,15,20.0,0,21.4,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,单次 bug 定位与修复（单文件）,19785,19,53.1,0,20.5,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,跨文件重构（10–20 文件）,19911,91,52.7,0,22.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,单元测试生成与补全,19849,126,52.9,0,22.9,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,代码审查 / PR Review,19838,64,52.9,0,22.1,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,技术方案设计与文档撰写,19837,114,98.7,0,22.4,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,长上下文代码库问答（轻量基准）,19898,44,0.0,0,20.9,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,多步 Agent 任务（修复+测试+迭代）,19851,59,98.7,0,20.7,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,批量数据清洗脚本,19847,15,0.0,0,20.2,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,单次 bug 定位与修复（单文件）,19835,19,20.0,0,20.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,跨文件重构（10–20 文件）,19911,91,98.4,0,24.0,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,单元测试生成与补全,19799,130,53.0,0,22.5,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,代码审查 / PR Review,19831,57,98.8,0,22.2,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,技术方案设计与文档撰写,19837,119,52.9,0,13.4,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,长上下文代码库问答（轻量基准）,18390,41,21.6,0,11.5,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,多步 Agent 任务（修复+测试+迭代）,19851,61,20.0,0,11.9,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-astra,medium,gpt-6.2-astra,批量数据清洗脚本,19847,15,0.0,0,10.5,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,单次 bug 定位与修复（单文件）,19842,19,20.0,0,11.7,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,跨文件重构（10–20 文件）,19918,91,19.9,0,11.9,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,单元测试生成与补全,19856,152,98.6,0,17.8,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,代码审查 / PR Review,19831,59,20.0,0,10.7,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,技术方案设计与文档撰写,19844,114,98.7,0,13.4,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,长上下文代码库问答（轻量基准）,19971,41,52.6,0,12.2,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,多步 Agent 任务（修复+测试+迭代）,19851,56,52.9,0,11.2,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,批量数据清洗脚本,19847,15,20.0,0,11.3,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,单次 bug 定位与修复（单文件）,19835,19,98.7,0,10.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,跨文件重构（10–20 文件）,19861,91,20.0,0,11.6,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,单元测试生成与补全,19856,128,98.6,0,12.3,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,代码审查 / PR Review,18273,59,49.7,0,11.1,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,技术方案设计与文档撰写,19837,129,20.0,0,14.3,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,长上下文代码库问答（轻量基准）,20021,41,97.8,0,10.2,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,多步 Agent 任务（修复+测试+迭代）,19858,64,98.6,0,10.6,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-astra,high,gpt-6.2-astra,批量数据清洗脚本,18239,15,0.0,0,10.8,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,单次 bug 定位与修复（单文件）,19835,19,0.0,0,10.5,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,跨文件重构（10–20 文件）,19861,151,0.0,0,23.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,单元测试生成与补全,19856,225,52.9,0,23.1,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,代码审查 / PR Review,19812,141,20.0,0,22.4,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,技术方案设计与文档撰写,19837,911,20.0,0,31.8,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,长上下文代码库问答（轻量基准）,20021,41,19.8,0,21.7,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,多步 Agent 任务（修复+测试+迭代）,19858,64,20.0,0,21.5,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,批量数据清洗脚本,18320,15,49.6,0,20.4,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,单次 bug 定位与修复（单文件）,19816,19,0.0,0,20.1,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,跨文件重构（10–20 文件）,18284,137,49.7,0,22.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,单元测试生成与补全,19849,250,52.9,0,24.2,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,代码审查 / PR Review,19762,316,53.1,0,25.6,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,技术方案设计与文档撰写,19844,603,98.7,0,26.6,1,1,4,命中 3/4 组,2,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,长上下文代码库问答（轻量基准）,20021,41,0.0,0,20.3,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,多步 Agent 任务（修复+测试+迭代）,18201,71,49.9,0,21.0,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-astra,xhigh,gpt-6.2-astra,批量数据清洗脚本,19797,15,53.0,0,20.4,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,单次 bug 定位与修复（单文件）,18245,19,49.1,0,20.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,跨文件重构（10–20 文件）,18340,95,48.9,0,21.5,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,单元测试生成与补全,19916,142,0.0,0,22.1,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,代码审查 / PR Review,19872,65,19.3,0,21.2,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,技术方案设计与文档撰写,19847,118,19.3,0,22.8,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,长上下文代码库问答（轻量基准）,18523,40,0.0,0,20.5,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,多步 Agent 任务（修复+测试+迭代）,19819,62,0.0,0,22.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,批量数据清洗脚本,18261,15,49.1,0,22.0,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,单次 bug 定位与修复（单文件）,19895,19,19.3,0,19.6,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,跨文件重构（10–20 文件）,19921,95,0.0,0,25.9,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,单元测试生成与补全,19909,128,0.0,0,22.5,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,代码审查 / PR Review,18310,69,48.9,0,20.8,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,技术方案设计与文档撰写,19755,105,19.4,0,21.8,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,长上下文代码库问答（轻量基准）,20012,38,19.2,0,21.6,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,多步 Agent 任务（修复+测试+迭代）,18254,60,0.0,0,20.6,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-sol,low,gpt-6.2-sol,批量数据清洗脚本,19907,15,52.7,0,20.9,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,单次 bug 定位与修复（单文件）,19895,19,0.0,0,19.7,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,跨文件重构（10–20 文件）,19978,91,0.0,0,21.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,单元测试生成与补全,19840,178,0.0,0,22.8,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,代码审查 / PR Review,19799,54,0.0,0,20.7,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,技术方案设计与文档撰写,19897,104,52.8,0,22.0,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,长上下文代码库问答（轻量基准）,20031,41,0.0,0,22.7,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,多步 Agent 任务（修复+测试+迭代）,19911,62,86.1,0,20.6,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,批量数据清洗脚本,19914,15,19.3,0,20.6,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,单次 bug 定位与修复（单文件）,19902,19,19.3,0,22.1,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,跨文件重构（10–20 文件）,18314,91,48.9,0,21.5,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,单元测试生成与补全,19909,238,0.0,0,13.4,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,代码审查 / PR Review,19872,65,52.8,0,11.1,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,技术方案设计与文档撰写,19904,109,0.0,0,11.2,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,长上下文代码库问答（轻量基准）,20062,40,52.3,0,10.3,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,多步 Agent 任务（修复+测试+迭代）,19911,62,99.0,0,11.1,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-sol,medium,gpt-6.2-sol,批量数据清洗脚本,19907,15,99.0,0,10.0,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,单次 bug 定位与修复（单文件）,19895,19,19.3,0,9.5,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,跨文件重构（10–20 文件）,19971,93,0.0,0,11.4,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,单元测试生成与补全,19890,450,0.0,0,15.6,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,代码审查 / PR Review,19891,62,19.3,0,10.6,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,技术方案设计与文档撰写,19904,337,19.3,0,13.9,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,长上下文代码库问答（轻量基准）,20081,40,0.0,0,10.1,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,多步 Agent 任务（修复+测试+迭代）,19911,59,19.3,0,11.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,批量数据清洗脚本,19907,15,0.0,0,10.1,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,单次 bug 定位与修复（单文件）,19876,19,19.3,0,9.8,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,跨文件重构（10–20 文件）,19971,91,0.0,0,11.2,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,单元测试生成与补全,19916,266,19.3,0,13.3,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,代码审查 / PR Review,19898,65,86.2,0,11.2,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,技术方案设计与文档撰写,18232,468,49.1,0,15.7,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,长上下文代码库问答（轻量基准）,18431,41,48.6,0,10.4,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,多步 Agent 任务（修复+测试+迭代）,18280,64,49.0,0,10.8,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-sol,high,gpt-6.2-sol,批量数据清洗脚本,19907,15,99.0,0,11.7,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,单次 bug 定位与修复（单文件）,19895,19,19.3,0,9.7,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,跨文件重构（10–20 文件）,19921,248,0.0,0,23.5,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,单元测试生成与补全,18301,461,49.0,0,26.3,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,代码审查 / PR Review,19891,144,0.0,0,21.5,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,技术方案设计与文档撰写,19878,330,19.3,0,25.2,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,长上下文代码库问答（轻量基准）,19989,40,19.2,0,20.1,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,多步 Agent 任务（修复+测试+迭代）,19911,59,99.0,0,20.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,批量数据清洗脚本,19914,15,19.3,0,20.0,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,单次 bug 定位与修复（单文件）,19895,19,0.0,0,19.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,跨文件重构（10–20 文件）,19978,261,85.9,0,22.8,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,单元测试生成与补全,19909,256,0.0,0,23.2,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,代码审查 / PR Review,19841,63,19.4,0,21.6,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,技术方案设计与文档撰写,19904,476,19.3,0,24.7,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,长上下文代码库问答（轻量基准）,20088,39,19.1,0,20.5,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,多步 Agent 任务（修复+测试+迭代）,19892,224,52.8,0,22.0,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.2-sol,xhigh,gpt-6.2-sol,批量数据清洗脚本,19914,15,19.3,0,19.6,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,单次 bug 定位与修复（单文件）,18773,19,0.0,0,20.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,跨文件重构（10–20 文件）,18830,94,0.0,0,20.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,单元测试生成与补全,18787,107,0.0,0,20.8,1,0,5,关键词 3/3，断言/用例 7,1,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,代码审查 / PR Review,18776,45,0.0,0,20.4,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,技术方案设计与文档撰写,18782,116,0.0,0,22.4,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,长上下文代码库问答（轻量基准）,18940,33,50.0,0,19.9,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,多步 Agent 任务（修复+测试+迭代）,18789,44,0.0,0,20.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,批量数据清洗脚本,18785,15,85.9,0,22.3,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,单次 bug 定位与修复（单文件）,18773,23,0.0,0,19.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,跨文件重构（10–20 文件）,18849,94,0.0,0,20.5,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,单元测试生成与补全,17122,138,0.0,0,22.8,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,代码审查 / PR Review,17119,42,0.0,0,20.4,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,技术方案设计与文档撰写,18775,117,0.0,0,21.9,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,长上下文代码库问答（轻量基准）,18940,31,0.0,0,19.7,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,多步 Agent 任务（修复+测试+迭代）,18720,43,0.0,0,21.2,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-terra,low,gpt-6.1-terra,批量数据清洗脚本,18735,15,50.6,0,21.5,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,单次 bug 定位与修复（单文件）,18773,23,0.0,0,19.4,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,跨文件重构（10–20 文件）,17222,94,46.1,0,21.6,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,单元测试生成与补全,18787,136,0.0,0,21.3,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,代码审查 / PR Review,17192,39,84.1,0,19.5,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,技术方案设计与文档撰写,18775,143,98.9,0,22.8,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,长上下文代码库问答（轻量基准）,17332,38,0.0,0,21.3,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,多步 Agent 任务（修复+测试+迭代）,17139,43,0.0,0,19.9,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,批量数据清洗脚本,17127,15,0.0,0,20.3,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,单次 bug 定位与修复（单文件）,18681,19,0.0,0,22.4,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,跨文件重构（10–20 文件）,18799,94,20.4,0,20.5,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,单元测试生成与补全,18718,182,0.0,0,22.0,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,代码审查 / PR Review,18700,45,0.0,0,20.5,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,技术方案设计与文档撰写,17167,105,0.0,0,21.9,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,长上下文代码库问答（轻量基准）,17332,33,0.0,0,20.4,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,多步 Agent 任务（修复+测试+迭代）,18770,43,50.5,0,20.1,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-terra,medium,gpt-6.1-terra,批量数据清洗脚本,17158,15,46.3,0,22.7,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,单次 bug 定位与修复（单文件）,18780,23,0.0,0,20.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,跨文件重构（10–20 文件）,18830,90,0.0,0,20.5,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,单元测试生成与补全,18718,201,0.0,0,22.5,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,代码审查 / PR Review,18776,89,0.0,0,21.5,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,技术方案设计与文档撰写,18775,143,0.0,0,24.0,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,长上下文代码库问答（轻量基准）,18959,31,0.0,0,20.5,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,多步 Agent 任务（修复+测试+迭代）,17151,42,0.0,0,19.8,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,批量数据清洗脚本,17135,43,0.0,0,19.8,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,单次 bug 定位与修复（单文件）,17108,23,0.0,0,19.4,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,跨文件重构（10–20 文件）,17241,90,0.0,0,21.9,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,单元测试生成与补全,18787,219,98.8,0,21.7,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,代码审查 / PR Review,17142,141,84.4,0,20.5,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,技术方案设计与文档撰写,18756,136,20.5,0,24.4,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,长上下文代码库问答（轻量基准）,17309,38,0.0,0,20.2,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,多步 Agent 任务（修复+测试+迭代）,18770,43,50.5,0,22.6,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-terra,high,gpt-6.1-terra,批量数据清洗脚本,18785,15,0.0,0,20.2,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,单次 bug 定位与修复（单文件）,17123,19,0.0,0,21.4,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,跨文件重构（10–20 文件）,17241,158,0.0,0,21.4,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,单元测试生成与补全,17130,262,0.0,0,22.1,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,代码审查 / PR Review,17098,96,0.0,0,21.0,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,技术方案设计与文档撰写,18706,122,0.0,0,22.2,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,长上下文代码库问答（轻量基准）,17302,33,0.0,0,21.3,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,多步 Agent 任务（修复+测试+迭代）,17139,47,0.0,0,21.8,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,批量数据清洗脚本,17135,15,0.0,0,21.8,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,单次 bug 定位与修复（单文件）,17192,19,0.0,0,19.9,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,跨文件重构（10–20 文件）,17199,158,0.0,0,22.0,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,单元测试生成与补全,18718,216,20.5,0,22.1,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,代码审查 / PR Review,18769,202,20.5,0,23.6,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,技术方案设计与文档撰写,18775,105,0.0,0,24.4,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,长上下文代码库问答（轻量基准）,18959,33,0.0,0,20.6,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,多步 Agent 任务（修复+测试+迭代）,17139,43,84.4,0,23.1,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-terra,xhigh,gpt-6.1-terra,批量数据清洗脚本,17154,31,0.0,0,21.3,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,单次 bug 定位与修复（单文件）,18768,19,0.0,0,20.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,跨文件重构（10–20 文件）,17263,89,0.0,0,22.6,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,单元测试生成与补全,18851,169,0.0,0,23.2,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,代码审查 / PR Review,18833,53,0.0,0,21.0,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,技术方案设计与文档撰写,18820,109,0.0,0,24.6,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,长上下文代码库问答（轻量基准）,19023,33,0.0,0,20.2,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,多步 Agent 任务（修复+测试+迭代）,18853,60,0.0,0,22.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,批量数据清洗脚本,18849,15,99.1,0,20.0,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,单次 bug 定位与修复（单文件）,17179,19,0.0,0,20.2,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,跨文件重构（10–20 文件）,18813,154,0.0,0,21.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,单元测试生成与补全,18858,141,0.0,0,23.8,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,代码审查 / PR Review,17256,84,0.0,0,21.5,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,技术方案设计与文档撰写,18739,111,0.0,0,22.0,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,长上下文代码库问答（轻量基准）,19023,31,0.0,0,21.6,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,多步 Agent 任务（修复+测试+迭代）,17203,60,0.0,0,21.8,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-sol,low,gpt-6.1-sol,批量数据清洗脚本,17218,15,0.0,0,21.3,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,单次 bug 定位与修复（单文件）,17187,19,0.0,0,20.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,跨文件重构（10–20 文件）,18813,204,0.0,0,23.3,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,单元测试生成与补全,18858,207,0.0,0,22.8,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,代码审查 / PR Review,18840,116,0.0,0,21.5,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,技术方案设计与文档撰写,18846,212,0.0,0,23.5,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,长上下文代码库问答（轻量基准）,19030,33,0.0,0,20.8,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,多步 Agent 任务（修复+测试+迭代）,17214,60,0.0,0,21.3,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,批量数据清洗脚本,17184,15,0.0,0,19.8,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,单次 bug 定位与修复（单文件）,18844,19,0.0,0,19.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,跨文件重构（10–20 文件）,18920,151,0.0,0,21.9,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,单元测试生成与补全,18858,204,0.0,0,24.2,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,代码审查 / PR Review,18840,203,0.0,0,22.0,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,技术方案设计与文档撰写,18846,161,0.0,0,22.4,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,长上下文代码库问答（轻量基准）,19030,31,0.0,0,21.8,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,多步 Agent 任务（修复+测试+迭代）,18860,60,0.0,0,20.4,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-sol,medium,gpt-6.1-sol,批量数据清洗脚本,18856,15,99.1,0,21.1,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,单次 bug 定位与修复（单文件）,18844,19,20.4,0,20.6,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,跨文件重构（10–20 文件）,18920,275,0.0,0,23.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,单元测试生成与补全,18858,373,0.0,0,24.1,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,代码审查 / PR Review,18840,281,0.0,0,24.8,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,技术方案设计与文档撰写,18846,477,0.0,0,25.8,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,长上下文代码库问答（轻量基准）,19030,31,98.2,0,20.0,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,多步 Agent 任务（修复+测试+迭代）,18860,61,0.0,0,21.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,批量数据清洗脚本,18856,37,0.0,0,20.8,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,单次 bug 定位与修复（单文件）,18837,19,0.0,0,19.2,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,跨文件重构（10–20 文件）,18920,319,0.0,0,23.5,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,单元测试生成与补全,18858,332,0.0,0,25.6,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,代码审查 / PR Review,18840,166,98.5,0,22.6,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,技术方案设计与文档撰写,18846,560,99.2,0,27.2,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,长上下文代码库问答（轻量基准）,19030,33,0.0,0,20.2,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,多步 Agent 任务（修复+测试+迭代）,18860,120,0.0,0,21.6,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-sol,high,gpt-6.1-sol,批量数据清洗脚本,18856,35,0.0,0,20.0,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,单次 bug 定位与修复（单文件）,18844,153,0.0,0,21.7,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,跨文件重构（10–20 文件）,18920,393,0.0,0,24.6,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,单元测试生成与补全,18858,673,0.0,0,27.6,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,代码审查 / PR Review,18840,495,0.0,0,24.7,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,技术方案设计与文档撰写,18846,1345,0.0,0,33.9,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,长上下文代码库问答（轻量基准）,19030,141,98.2,0,20.7,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,多步 Agent 任务（修复+测试+迭代）,18860,221,0.0,0,22.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,批量数据清洗脚本,18856,105,0.0,0,21.7,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,单次 bug 定位与修复（单文件）,18844,125,0.0,0,22.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,跨文件重构（10–20 文件）,18920,605,0.0,0,26.0,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,单元测试生成与补全,18858,479,0.0,0,29.5,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,代码审查 / PR Review,18840,931,0.0,0,30.4,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,技术方案设计与文档撰写,18846,1139,0.0,0,29.7,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,长上下文代码库问答（轻量基准）,19030,157,98.2,0,20.9,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,多步 Agent 任务（修复+测试+迭代）,18860,259,0.0,0,23.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6.1-sol,xhigh,gpt-6.1-sol,批量数据清洗脚本,18856,71,0.0,0,21.2,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,单次 bug 定位与修复（单文件）,18780,19,0.0,0,19.5,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,跨文件重构（10–20 文件）,18856,90,0.0,0,22.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,单元测试生成与补全,18794,180,0.0,0,23.8,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,代码审查 / PR Review,18776,54,0.0,0,21.1,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,技术方案设计与文档撰写,18782,103,98.8,0,20.8,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,长上下文代码库问答（轻量基准）,18966,34,0.0,0,21.1,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,多步 Agent 任务（修复+测试+迭代）,18796,60,98.7,0,22.5,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,批量数据清洗脚本,18792,15,0.0,0,19.3,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,单次 bug 定位与修复（单文件）,18773,19,0.0,0,21.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,跨文件重构（10–20 文件）,18849,89,0.0,0,21.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,单元测试生成与补全,18787,175,98.8,0,23.2,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,代码审查 / PR Review,18769,57,85.9,0,22.4,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,技术方案设计与文档撰写,18782,107,98.8,0,21.5,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,长上下文代码库问答（轻量基准）,18966,31,0.0,0,20.0,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,多步 Agent 任务（修复+测试+迭代）,18789,60,85.8,0,21.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-astra,low,gpt-6-astra,批量数据清洗脚本,18792,15,98.8,0,19.9,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,单次 bug 定位与修复（单文件）,18773,19,0.0,0,20.6,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,跨文件重构（10–20 文件）,18856,90,0.0,0,21.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,单元测试生成与补全,18787,175,0.0,0,24.7,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,代码审查 / PR Review,18776,54,0.0,0,20.4,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,技术方案设计与文档撰写,18782,102,0.0,0,21.5,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,长上下文代码库问答（轻量基准）,18966,33,0.0,0,22.0,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,多步 Agent 任务（修复+测试+迭代）,18796,60,85.8,0,22.6,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,批量数据清洗脚本,18792,15,98.8,0,20.8,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,单次 bug 定位与修复（单文件）,18780,19,0.0,0,19.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,跨文件重构（10–20 文件）,18856,150,98.4,0,22.1,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,单元测试生成与补全,18794,179,0.0,0,23.0,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,代码审查 / PR Review,18776,61,0.0,0,20.7,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,技术方案设计与文档撰写,18782,111,98.8,0,22.3,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,长上下文代码库问答（轻量基准）,18966,33,85.0,0,21.6,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,多步 Agent 任务（修复+测试+迭代）,18796,60,0.0,0,20.5,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-astra,medium,gpt-6-astra,批量数据清洗脚本,18792,15,98.8,0,20.6,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,单次 bug 定位与修复（单文件）,18780,19,0.0,0,19.7,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,跨文件重构（10–20 文件）,18856,210,0.0,0,22.6,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,单元测试生成与补全,18794,180,0.0,0,23.6,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,代码审查 / PR Review,18776,134,98.8,0,21.8,1,0,5,命中 2/2 组,1,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,技术方案设计与文档撰写,18782,438,0.0,0,25.3,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,长上下文代码库问答（轻量基准）,18966,31,0.0,0,20.1,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,多步 Agent 任务（修复+测试+迭代）,18796,60,98.7,0,21.7,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,批量数据清洗脚本,18792,15,0.0,0,20.6,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,单次 bug 定位与修复（单文件）,18780,19,0.0,0,19.9,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,跨文件重构（10–20 文件）,18856,211,98.4,0,21.5,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,单元测试生成与补全,18794,240,0.0,0,23.7,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,代码审查 / PR Review,18776,144,98.8,0,22.1,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,技术方案设计与文档撰写,18782,517,98.8,0,24.8,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,长上下文代码库问答（轻量基准）,18966,31,0.0,0,20.2,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,多步 Agent 任务（修复+测试+迭代）,18796,60,0.0,0,21.0,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-astra,high,gpt-6-astra,批量数据清洗脚本,18792,45,98.8,0,19.9,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,单次 bug 定位与修复（单文件）,18780,93,0.0,0,21.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,跨文件重构（10–20 文件）,18856,408,0.0,0,26.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,单元测试生成与补全,18794,615,0.0,0,28.0,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,代码审查 / PR Review,18776,596,0.0,0,25.7,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,技术方案设计与文档撰写,18782,1134,98.8,0,31.8,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,长上下文代码库问答（轻量基准）,18966,31,0.0,0,20.9,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,多步 Agent 任务（修复+测试+迭代）,18796,252,0.0,0,23.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,批量数据清洗脚本,18792,67,0.0,0,20.1,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,单次 bug 定位与修复（单文件）,18780,127,98.8,0,21.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,跨文件重构（10–20 文件）,18856,494,0.0,0,25.1,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,单元测试生成与补全,18794,552,0.0,0,26.5,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,代码审查 / PR Review,18776,507,0.0,0,25.0,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,技术方案设计与文档撰写,18782,999,98.8,0,30.2,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,长上下文代码库问答（轻量基准）,18966,32,0.0,0,21.5,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,多步 Agent 任务（修复+测试+迭代）,18796,307,98.7,0,22.8,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-astra,xhigh,gpt-6-astra,批量数据清洗脚本,18792,67,98.8,0,20.5,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,单次 bug 定位与修复（单文件）,18332,19,0.0,0,19.3,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,跨文件重构（10–20 文件）,18408,102,0.0,0,21.3,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,单元测试生成与补全,18346,113,98.4,0,21.3,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,代码审查 / PR Review,18328,49,0.0,0,20.2,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,技术方案设计与文档撰写,18334,111,0.0,0,22.9,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,长上下文代码库问答（轻量基准）,18518,34,0.0,0,19.2,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,多步 Agent 任务（修复+测试+迭代）,18348,42,98.4,0,19.8,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,批量数据清洗脚本,18344,15,99.1,0,19.8,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,单次 bug 定位与修复（单文件）,18332,19,0.0,0,20.4,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,跨文件重构（10–20 文件）,18408,90,98.7,0,21.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,单元测试生成与补全,18346,102,0.0,0,25.2,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,代码审查 / PR Review,18328,48,0.0,0,19.5,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,技术方案设计与文档撰写,18334,107,98.4,0,21.6,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,长上下文代码库问答（轻量基准）,18518,32,98.2,0,19.4,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,多步 Agent 任务（修复+测试+迭代）,18348,42,98.4,0,19.5,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-sol,low,gpt-6-sol,批量数据清洗脚本,18344,15,98.4,0,19.6,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,单次 bug 定位与修复（单文件）,18332,19,0.0,0,19.8,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,跨文件重构（10–20 文件）,18408,172,0.0,0,22.7,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,单元测试生成与补全,18346,312,0.0,0,23.0,1,0,5,关键词 3/3，断言/用例 7,1,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,代码审查 / PR Review,18328,120,0.0,0,21.0,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,技术方案设计与文档撰写,18334,151,0.0,0,22.1,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,长上下文代码库问答（轻量基准）,18518,33,0.0,0,19.6,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,多步 Agent 任务（修复+测试+迭代）,18341,42,85.8,0,20.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,批量数据清洗脚本,18344,45,99.1,0,20.3,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,单次 bug 定位与修复（单文件）,18332,19,0.0,0,19.0,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,跨文件重构（10–20 文件）,18408,184,98.0,0,21.8,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,单元测试生成与补全,18346,129,99.1,0,21.7,1,0,5,关键词 3/3，断言/用例 7,2,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,代码审查 / PR Review,18328,111,99.2,0,20.5,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,技术方案设计与文档撰写,18334,167,0.0,0,21.6,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,长上下文代码库问答（轻量基准）,18518,33,0.0,0,20.0,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,多步 Agent 任务（修复+测试+迭代）,18341,115,85.1,0,20.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-sol,medium,gpt-6-sol,批量数据清洗脚本,18344,39,99.1,0,19.9,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,单次 bug 定位与修复（单文件）,18325,19,0.0,0,18.9,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,跨文件重构（10–20 文件）,18408,188,0.0,0,22.4,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,单元测试生成与补全,18346,605,98.4,0,25.4,1,0,5,关键词 3/3，断言/用例 7,1,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,代码审查 / PR Review,18328,257,0.0,0,21.7,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,技术方案设计与文档撰写,18327,375,0.0,0,23.4,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,长上下文代码库问答（轻量基准）,18511,32,98.2,0,22.3,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,多步 Agent 任务（修复+测试+迭代）,18348,60,0.0,0,20.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,批量数据清洗脚本,18344,45,98.4,0,19.5,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,单次 bug 定位与修复（单文件）,18325,19,0.0,0,20.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,跨文件重构（10–20 文件）,18408,158,98.0,0,22.4,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,单元测试生成与补全,18346,718,99.1,0,26.4,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,代码审查 / PR Review,18328,103,98.5,0,20.2,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,技术方案设计与文档撰写,18334,542,99.1,0,25.4,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,长上下文代码库问答（轻量基准）,18518,31,84.3,0,19.7,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,多步 Agent 任务（修复+测试+迭代）,18348,60,0.0,0,20.0,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-sol,high,gpt-6-sol,批量数据清洗脚本,18344,33,0.0,0,19.4,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,单次 bug 定位与修复（单文件）,18332,19,0.0,0,19.3,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,跨文件重构（10–20 文件）,18408,216,0.0,0,22.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,单元测试生成与补全,18346,594,0.0,0,26.8,1,0,5,关键词 3/3，断言/用例 7,1,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,代码审查 / PR Review,18328,189,0.0,0,21.5,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,技术方案设计与文档撰写,18334,633,98.4,0,26.0,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,长上下文代码库问答（轻量基准）,18518,33,98.2,0,21.4,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,多步 Agent 任务（修复+测试+迭代）,18348,60,99.1,0,20.2,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,批量数据清洗脚本,18344,49,98.4,0,19.4,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,单次 bug 定位与修复（单文件）,18332,39,99.8,0,20.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,跨文件重构（10–20 文件）,18408,174,99.4,0,21.2,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,单元测试生成与补全,18346,492,0.0,0,24.6,1,0,5,关键词 3/3，断言/用例 7,2,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,代码审查 / PR Review,18328,190,0.0,0,21.3,1,0,5,命中 2/2 组,2,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,技术方案设计与文档撰写,18327,595,0.0,0,25.6,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,长上下文代码库问答（轻量基准）,18518,33,98.8,0,20.0,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,多步 Agent 任务（修复+测试+迭代）,18348,66,0.0,0,20.0,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-6-sol,xhigh,gpt-6-sol,批量数据清洗脚本,18344,35,98.4,0,20.7,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,单次 bug 定位与修复（单文件）,18029,19,0.0,0,19.4,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,跨文件重构（10–20 文件）,18105,90,98.3,0,22.4,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,单元测试生成与补全,18043,129,98.6,0,22.2,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,代码审查 / PR Review,18025,81,0.0,0,20.2,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,技术方案设计与文档撰写,18031,114,0.0,0,21.0,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,长上下文代码库问答（轻量基准）,18215,29,97.7,0,19.7,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,多步 Agent 任务（修复+测试+迭代）,18045,43,98.6,0,20.2,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,批量数据清洗脚本,18041,15,98.6,0,20.9,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,单次 bug 定位与修复（单文件）,18029,19,98.7,0,19.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,跨文件重构（10–20 文件）,18105,90,99.0,0,21.8,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,单元测试生成与补全,18043,141,98.6,0,24.1,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,代码审查 / PR Review,18025,85,98.7,0,22.8,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,技术方案设计与文档撰写,18031,120,98.7,0,20.9,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,长上下文代码库问答（轻量基准）,18215,29,97.7,0,20.6,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,多步 Agent 任务（修复+测试+迭代）,18045,43,98.6,0,19.2,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-sol,low,gpt-5.6-sol,批量数据清洗脚本,18041,15,98.6,0,18.9,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,单次 bug 定位与修复（单文件）,18029,19,0.0,0,19.2,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,跨文件重构（10–20 文件）,18105,90,98.3,0,20.4,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,单元测试生成与补全,18043,141,0.0,0,21.4,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,代码审查 / PR Review,18025,84,98.7,0,20.7,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,技术方案设计与文档撰写,18031,139,0.0,0,20.7,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,长上下文代码库问答（轻量基准）,18215,29,97.7,0,19.2,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,多步 Agent 任务（修复+测试+迭代）,18045,43,98.6,0,19.8,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,批量数据清洗脚本,18041,15,0.0,0,18.9,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,单次 bug 定位与修复（单文件）,18029,19,98.7,0,19.5,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,跨文件重构（10–20 文件）,18105,102,98.3,0,20.5,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,单元测试生成与补全,18043,149,99.3,0,22.5,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,代码审查 / PR Review,18025,95,98.7,0,22.3,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,技术方案设计与文档撰写,18031,120,98.7,0,21.1,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,长上下文代码库问答（轻量基准）,18215,29,97.7,0,21.1,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,多步 Agent 任务（修复+测试+迭代）,18045,42,99.3,0,21.1,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-sol,medium,gpt-5.6-sol,批量数据清洗脚本,18041,15,98.6,0,19.4,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,单次 bug 定位与修复（单文件）,18029,19,0.0,0,19.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,跨文件重构（10–20 文件）,18105,90,0.0,0,22.8,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,单元测试生成与补全,18043,129,0.0,0,21.9,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,代码审查 / PR Review,18025,97,98.7,0,20.8,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,技术方案设计与文档撰写,18031,456,98.7,0,25.7,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,长上下文代码库问答（轻量基准）,18215,31,0.0,0,19.6,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,多步 Agent 任务（修复+测试+迭代）,18038,42,85.2,0,19.6,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,批量数据清洗脚本,18041,15,98.6,0,22.1,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,单次 bug 定位与修复（单文件）,18029,19,98.7,0,20.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,跨文件重构（10–20 文件）,18105,89,98.3,0,22.4,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,单元测试生成与补全,18043,129,98.6,0,21.2,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,代码审查 / PR Review,18025,136,98.7,0,21.7,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,技术方案设计与文档撰写,18031,145,98.7,0,21.2,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,长上下文代码库问答（轻量基准）,18215,29,99.1,0,19.2,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,多步 Agent 任务（修复+测试+迭代）,18045,43,98.6,0,20.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-sol,high,gpt-5.6-sol,批量数据清洗脚本,18041,15,99.3,0,24.8,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,单次 bug 定位与修复（单文件）,18029,19,0.0,0,19.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,跨文件重构（10–20 文件）,18105,90,0.0,0,20.7,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,单元测试生成与补全,18043,465,98.6,0,25.2,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,代码审查 / PR Review,18025,142,0.0,0,20.9,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,技术方案设计与文档撰写,18031,425,98.7,0,24.9,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,长上下文代码库问答（轻量基准）,18215,29,97.7,0,20.1,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,多步 Agent 任务（修复+测试+迭代）,17969,59,47.0,0,22.4,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,批量数据清洗脚本,17984,15,47.0,0,20.2,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,单次 bug 定位与修复（单文件）,18029,19,98.7,0,20.5,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,跨文件重构（10–20 文件）,18105,90,99.0,0,23.3,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,单元测试生成与补全,18043,129,98.6,0,21.7,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,代码审查 / PR Review,18025,248,98.7,0,24.6,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,技术方案设计与文档撰写,18031,195,98.7,0,22.1,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,长上下文代码库问答（轻量基准）,18215,29,97.7,0,19.8,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,多步 Agent 任务（修复+测试+迭代）,18045,43,98.6,0,20.0,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-sol,xhigh,gpt-5.6-sol,批量数据清洗脚本,18041,15,98.6,0,19.7,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,单次 bug 定位与修复（单文件）,18029,19,0.0,0,19.4,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,跨文件重构（10–20 文件）,18105,89,0.0,0,21.2,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,单元测试生成与补全,18043,121,95.1,0,22.0,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,代码审查 / PR Review,18025,83,0.0,0,20.9,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,技术方案设计与文档撰写,18031,115,0.0,0,22.0,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,长上下文代码库问答（轻量基准）,18215,29,0.0,0,21.0,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,多步 Agent 任务（修复+测试+迭代）,18045,42,0.0,0,20.0,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,批量数据清洗脚本,18041,57,0.0,0,20.3,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,单次 bug 定位与修复（单文件）,18029,19,0.0,0,25.8,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,跨文件重构（10–20 文件）,18105,71,94.7,0,20.7,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,单元测试生成与补全,18036,119,83.7,0,23.2,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,代码审查 / PR Review,18018,88,83.8,0,20.1,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,技术方案设计与文档撰写,18031,127,95.1,0,22.4,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,长上下文代码库问答（轻量基准）,18215,31,94.2,0,19.0,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,多步 Agent 任务（修复+测试+迭代）,18038,43,95.1,0,19.6,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-terra,low,gpt-5.6-terra,批量数据清洗脚本,18041,63,95.1,0,19.7,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,单次 bug 定位与修复（单文件）,18029,19,0.0,0,19.2,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,跨文件重构（10–20 文件）,18105,199,0.0,0,22.8,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,单元测试生成与补全,18043,129,0.0,0,23.3,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,代码审查 / PR Review,18025,51,0.0,0,23.4,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,技术方案设计与文档撰写,18031,121,0.0,0,22.3,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,长上下文代码库问答（轻量基准）,18215,29,94.2,0,20.6,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,多步 Agent 任务（修复+测试+迭代）,18045,44,95.1,0,20.1,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,批量数据清洗脚本,18041,45,95.1,0,19.4,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,单次 bug 定位与修复（单文件）,18029,19,0.0,0,18.8,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,跨文件重构（10–20 文件）,18105,89,94.7,0,21.6,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,单元测试生成与补全,18043,111,95.1,0,21.3,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,代码审查 / PR Review,18025,48,95.2,0,19.9,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,技术方案设计与文档撰写,18031,112,95.1,0,21.4,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,长上下文代码库问答（轻量基准）,18215,31,94.2,0,19.8,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,多步 Agent 任务（修复+测试+迭代）,18045,44,95.1,0,20.2,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-terra,medium,gpt-5.6-terra,批量数据清洗脚本,18041,15,95.1,0,19.1,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,单次 bug 定位与修复（单文件）,18022,19,0.0,0,20.7,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,跨文件重构（10–20 文件）,18105,135,0.0,0,22.4,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,单元测试生成与补全,18043,114,0.0,0,21.7,0,2,3,关键词 3/3，断言/用例 3,1,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,代码审查 / PR Review,18025,181,95.2,0,21.5,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,技术方案设计与文档撰写,18031,164,95.1,0,22.0,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,长上下文代码库问答（轻量基准）,18215,33,0.0,0,19.8,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,多步 Agent 任务（修复+测试+迭代）,18038,43,83.7,0,19.5,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,批量数据清洗脚本,18041,69,95.1,0,20.5,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,单次 bug 定位与修复（单文件）,18029,19,95.1,0,19.1,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,跨文件重构（10–20 文件）,18105,191,83.4,0,21.9,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,单元测试生成与补全,18043,119,0.0,0,21.9,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,代码审查 / PR Review,18025,181,95.2,0,21.3,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,技术方案设计与文档撰写,18031,151,95.1,0,22.8,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,长上下文代码库问答（轻量基准）,18215,31,94.2,0,19.6,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,多步 Agent 任务（修复+测试+迭代）,18038,43,83.7,0,19.8,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-terra,high,gpt-5.6-terra,批量数据清洗脚本,18041,47,95.1,0,19.2,1,0,5,完全匹配,2,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,单次 bug 定位与修复（单文件）,18022,19,0.0,0,20.2,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,跨文件重构（10–20 文件）,18098,238,0.0,0,22.7,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,单元测试生成与补全,18043,110,0.0,0,22.1,1,0,5,关键词 3/3，断言/用例 7,1,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,代码审查 / PR Review,18025,271,0.0,0,22.8,0,2,3,命中 1/2 组,1,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,技术方案设计与文档撰写,18031,187,83.8,0,22.9,1,0,5,命中 4/4 组,1,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,长上下文代码库问答（轻量基准）,18215,25,0.0,0,21.3,1,0,5,命中 2/2，顺序正确=True,1,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,多步 Agent 任务（修复+测试+迭代）,18045,47,83.7,0,19.6,1,0,5,断言通过,1,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,批量数据清洗脚本,18041,101,95.1,0,20.6,1,0,5,完全匹配,1,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,单次 bug 定位与修复（单文件）,18029,19,95.1,0,20.1,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,跨文件重构（10–20 文件）,18105,166,94.7,0,22.2,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,单元测试生成与补全,18043,179,95.1,0,22.3,0,2,3,关键词 3/3，断言/用例 3,2,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,代码审查 / PR Review,18025,144,95.2,0,21.4,0,2,3,命中 1/2 组,2,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,技术方案设计与文档撰写,18031,186,95.1,0,23.4,1,0,5,命中 4/4 组,2,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,长上下文代码库问答（轻量基准）,18215,28,94.2,0,19.3,1,0,5,命中 2/2，顺序正确=True,2,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,多步 Agent 任务（修复+测试+迭代）,18038,103,83.7,0,22.6,1,0,5,断言通过,2,ok
+2026-12-28,codex,gpt-5.6-terra,xhigh,gpt-5.6-terra,批量数据清洗脚本,18041,81,95.1,0,20.2,1,0,5,完全匹配,2,ok

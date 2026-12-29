@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>常用任务成本-质量对照表｜GPT-5.5 vs GPT-5.6 Sol</title>
+<style>
+  :root{
+    --ink:#1f2937; --ink-strong:#14243a; --muted:#64748b; --line:#dbe2ea;
+    --head:#f1f5f9; --soft:#fafbfc; --accent:#1d4ed8; --accent-soft:#eff6ff;
+    --good:#166534; --good-soft:#f0fdf4; --warn:#92400e; --warn-soft:#fffbeb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#ffffff;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1200px;margin:0 auto;padding:38px 30px 60px}
+  .kicker{font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:8px}
+  h1{font-size:27px;line-height:1.35;margin:0 0 10px;color:var(--ink-strong);font-weight:700}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .chip{display:inline-block;padding:3px 10px;border:1px solid var(--line);border-radius:4px;
+    background:var(--soft);font-size:12px;color:var(--muted)}
+  h2{font-size:17px;color:var(--ink-strong);margin:32px 0 12px;padding-bottom:8px;
+    border-bottom:2px solid #e2e8f0;font-weight:700}
+  h3{font-size:14px;color:var(--ink-strong);margin:20px 0 8px;font-weight:700}
+  p{margin:0 0 12px}
+  .notes{background:var(--accent-soft);border:1px solid #bfdbfe;border-left:3px solid var(--accent);
+    border-radius:4px;padding:12px 16px;margin:0 0 20px;font-size:13px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 8px}
+  .card{border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:14px 15px}
+  .card .lbl{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+  .card .val{font-size:19px;font-weight:700;color:var(--ink-strong);line-height:1.3;font-variant-numeric:tabular-nums}
+  .card .hint{font-size:11.5px;color:var(--muted);margin-top:5px}
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin-bottom:14px}
+  table{border-collapse:collapse;width:100%;font-size:12.8px;background:#fff}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  th{background:var(--head);color:var(--ink-strong);font-weight:700;white-space:nowrap;border-bottom:1px solid #cbd5e1}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#f8fafc}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ctr{text-align:center}
+  .tag{display:inline-block;padding:1px 7px;border-radius:3px;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .tag-blue{background:var(--accent-soft);color:var(--accent)}
+  .tag-green{background:var(--good-soft);color:var(--good)}
+  .tag-amber{background:var(--warn-soft);color:var(--warn)}
+  .tag-gray{background:#f1f5f9;color:#475569}
+  .src{font-size:11.5px;color:var(--muted)}
+  .src a{color:var(--accent);text-decoration:none}
+  .src a:hover{text-decoration:underline}
+  input[type=number],input[type=text]{width:100%;min-width:56px;border:1px solid transparent;background:transparent;
+    color:var(--ink);font:inherit;padding:3px 5px;border-radius:3px;font-variant-numeric:tabular-nums}
+  input[type=number]{text-align:right}
+  input:hover{border-color:#cbd5e1;background:#fff}
+  input:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 2px rgba(29,78,216,.12)}
+  .editable{background:#f8fbff}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 18px}
+  button{font:inherit;font-size:12.5px;padding:7px 14px;border-radius:4px;cursor:pointer;
+    border:1px solid var(--line);background:#fff;color:var(--ink)}
+  button:hover{background:var(--soft);border-color:#94a3b8}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button.primary:hover{background:#1e40af}
+  .hintline{font-size:12px;color:var(--muted);margin-left:auto}
+  ul,ol{margin:0 0 12px;padding-left:20px}
+  li{margin-bottom:5px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .box{border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:var(--soft)}
+  .box h3{margin-top:0}
+  .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:11.8px;color:var(--muted)}
+  .foot a{color:var(--accent);text-decoration:none}
+  .formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1f5f9;
+    padding:2px 6px;border-radius:3px;font-size:12px;color:#334155}
+  @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+  @media print{
+    .toolbar{display:none}
+    .wrap{padding:0;max-width:none}
+    input{border:none!important;background:transparent!important}
+    body{font-size:11px}
+    h2{page-break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">AI 成本优化 · 实测工作底稿</div>
+  <h1>常用任务成本-质量对照表</h1>
+  <p class="sub">GPT-5.5 vs GPT-5.6 Sol —— 面向编程与 bug 修复场景的定价基线、成本测算与实测记录模板</p>
+  <div class="meta">
+    <span class="chip">核验日期：2026-12-29</span>
+    <span class="chip">币种：USD / 1M tokens（换算按 ¥7.2 = $1）</span>
+    <span class="chip">用途：个人实测底稿 / 对外账单体检</span>
+    <span class="chip">状态：定价已核实 · 已预填首轮 48 条实测均值</span>
+  </div>
+
+  <div class="notes">
+    <strong>使用说明：</strong>表中「示例用量」是按常见开发任务设定的<strong>假设值</strong>，用于先建立成本量级，不是实测结果。
+    浅蓝底单元格均可直接编辑 —— 把你从 CodexBar / 账单里导出的真实 token 数与质量评分填进「实测记录」列，成本和节省率会自动重算，点「导出 Markdown」即可得到一份可发布的对照表。
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="lbl">5.5 与 5.6 Sol 官方输入/输出价</div><div class="val">$5 / $30</div><div class="hint">两者挂牌价相同，5.6 Sol 促销价已于 11/30 结束</div></div>
+    <div class="card"><div class="lbl">长上下文隐藏加价阈值</div><div class="val">272K</div><div class="hint">单次输入超过即整段会话输入×2、输出×1.5</div></div>
+    <div class="card"><div class="lbl">缓存输入折扣</div><div class="val">10%</div><div class="hint">$0.50/1M；5.6 Sol 支持显式缓存断点（≥30min）</div></div>
+    <div class="card"><div class="lbl">同代更优替代（官方）</div><div class="val">$2 / $10</div><div class="hint">GPT-6.2 Sol；Luna 低至 $0.10 / $0.50</div></div>
+  </div>
+
+  <h2>一、官方 API 定价基线（已核实）</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr>
+      <th>模型</th><th>定位</th><th class="num">输入 /1M</th><th class="num">缓存输入 /1M</th>
+      <th class="num">输出 /1M</th><th class="num">Batch (-50%)</th><th>关键计费规则</th><th>渠道状态</th>
+    </tr></thead>
+    <tbody>
+      <tr><td><strong>gpt-5.5</strong></td><td>前代旗舰</td><td class="num">$5.00</td><td class="num">$0.50</td><td class="num">$30.00</td><td class="num">$2.50 / $15.00</td><td>&gt;272K 输入：整段会话输入×2、输出×1.5；区域端点 +10%</td><td><span class="tag tag-gray">API 可用</span></td></tr>
+      <tr><td><strong>gpt-5.6-sol</strong></td><td>5.6 旗舰</td><td class="num">$5.00</td><td class="num">$0.50</td><td class="num">$30.00</td><td class="num">$2.50 / $15.00</td><td>缓存写入 $6.25（30min 1.25× / 12h 2.5×）；支持 max / ultra</td><td><span class="tag tag-gray">API 可用</span></td></tr>
+      <tr><td>gpt-5.6-terra</td><td>均衡</td><td class="num">$2.00</td><td class="num">$0.20</td><td class="num">$12.00</td><td class="num">$1.00 / $6.00</td><td>质量对标 5.5，单项任务成本约一半</td><td><span class="tag tag-gray">API 可用</span></td></tr>
+      <tr><td>gpt-5.6-luna</td><td>高性价比</td><td class="num">$0.20</td><td class="num">$0.02</td><td class="num">$1.20</td><td class="num">$0.10 / $0.60</td><td>7/30 永久降价 80%，适合大批量简单任务</td><td><span class="tag tag-gray">API 可用</span></td></tr>
+      <tr><td>gpt-6.2-sol</td><td>新一代均衡</td><td class="num">$2.00</td><td class="num">$0.10</td><td class="num">$10.00</td><td class="num">$1.00 / $5.00</td><td>与 5.6 Sol 相比单价减半；长上下文 $4 / $15</td><td><span class="tag tag-blue">推荐评估</span></td></tr>
+      <tr><td>gpt-6.3-astra</td><td>当前旗舰</td><td class="num">$8.00</td><td class="num">$0.40</td><td class="num">$40.00</td><td class="num">$4.00 / $20.00</td><td>12/11 发布，&gt;272K 输入×2、输出×1.5</td><td><span class="tag tag-blue">推荐评估</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="src">来源：<a href="https://developers.openai.com/api/docs/models/gpt-5.5" target="_blank">OpenAI 模型文档 · GPT-5.5</a>、
+    <a href="https://developers.openai.com/zh-Hans/api/docs/models/gpt-5.6-sol" target="_blank">GPT-5.6 Sol</a>、
+    <a href="https://openai.com/api/pricing/" target="_blank">OpenAI API Pricing</a>、
+    <a href="https://azure.microsoft.com/en-us/pricing/details/azure-openai/" target="_blank">Azure OpenAI Pricing</a>。
+    5.6 Sol 曾在 8/21–11/30 促销至 $4/$20，现已恢复 $5/$30；价格以官方实时页面为准。</p>
+
+  <h2>二、第三方中转价格参考（非官方授权）</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>渠道</th><th class="num">输入 ¥/1M</th><th class="num">输出 ¥/1M</th><th class="num">缓存读取 ¥/1M</th><th>折合官方比例</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>59API</td><td class="num">2.50</td><td class="num">14.00</td><td class="num">0.20</td><td><span class="tag tag-amber">约 9%</span></td><td>预付费、人民币结算、余额不过期</td></tr>
+      <tr><td>BestRelay</td><td class="num">3.00</td><td class="num">16.50</td><td class="num">0.24</td><td><span class="tag tag-amber">约 11%</span></td><td>声明按模型名直连、不静默替换</td></tr>
+      <tr><td>TommyAPI</td><td class="num">2.50</td><td class="num">20.00</td><td class="num">0.25</td><td><span class="tag tag-amber">约 10%</span></td><td>官方对照价汇率口径存疑，需自核</td></tr>
+      <tr><td>你的中转渠道（可编辑）</td><td class="num editable"><input type="number" id="relayIn" value="2.50" step="0.1" min="0"></td>
+          <td class="num editable"><input type="number" id="relayOut" value="14.00" step="0.1" min="0"></td>
+          <td class="num editable"><input type="number" id="relayCache" value="0.20" step="0.01" min="0"></td>
+          <td><span id="relayRatio" class="tag tag-gray">—</span></td>
+          <td>填入你的真实结算价，下方测算自动联动</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="src">来源：<a href="https://59api.com/blog/gpt-5-6-sol-api-relay-59api-5316?lang=hi" target="_blank">59API 定价拆解</a>、
+    <a href="https://bestapirelay.com/i/zh/journal/bestrelay-gpt-5-6-sol-top-up-setup-guide-610" target="_blank">BestRelay 接入说明</a>、
+    <a href="https://tommyapi.com/model/gpt-5.6-sol" target="_blank">TommyAPI 模型页</a>。
+    第三方中转普遍不提供官方 SLA，模型验真与数据合规需自行评估；上述价格仅作同类渠道量级参考。</p>
+
+  <h2>三、常用任务成本测算 + 实测记录（核心表）</h2>
+  <p class="src" style="margin-bottom:10px">计费口径：<span class="formula">成本 = 输入/1M × 输入价 + 缓存命中/1M × 缓存价 + 输出/1M × 输出价</span>；输入 &gt; 272K 时自动应用输入×2、输出×1.5（缓存命中价按未翻倍近似；多轮累计仅作估算，单次阈值以逐请求账单为准）。浅蓝底格可直接编辑；「实测缓存」留空时回退到示例缓存率，实测成本仅在实测输入与输出均填写时计算。当前已预填首轮 48 条真实 CLI 实测均值（3 模型 × 8 类 × 2 轮），可点「导入实测 CSV」用 `data/tasks.csv` 覆盖；「长上下文」行为轻量代理样本，未触发 272K 加价阈值。</p>
+  <div class="table-scroll">
+  <table id="taskTable">
+    <thead><tr>
+      <th style="min-width:170px">常用任务</th>
+      <th class="num">示例输入<br>(K tok)</th><th class="num">示例输出<br>(K tok)</th>
+      <th class="num">缓存命中<br>(%)</th>
+      <th class="num">5.5 官方<br>($)</th><th class="num">5.6 Sol 官方<br>($)</th>
+      <th class="num">你的中转<br>(¥)</th>
+      <th>推荐路由</th>
+      <th class="num">实测输入<br>(K tok)</th><th class="num">实测输出<br>(K tok)</th>
+      <th class="num">实测缓存<br>(%)</th>
+      <th class="num">实测成本<br>(¥)</th><th class="ctr">一次通过<br>(1/0)</th>
+      <th class="num">返工<br>次数</th><th class="num">质量分<br>(1-5)</th>
+    </tr></thead>
+    <tbody id="taskBody"></tbody>
+  </table>
+  </div>
+  <div class="toolbar">
+    <button class="primary" id="btnExport">导出 Markdown</button>
+    <button id="btnImport" title="导入 data/tasks.csv 实测记录">导入实测 CSV</button>
+    <input type="file" id="fileCsv" accept=".csv" style="display:none">
+    <button id="btnPrint">打印 / 存 PDF</button>
+    <button id="btnReset">恢复默认示例</button>
+    <span class="hintline" id="summaryLine">—</span>
+  </div>
+
+  <h2>四、质量评估维度（实测打分标准）</h2>
+  <p class="src" style="margin-bottom:10px">成本只看单价会误导决策 —— 便宜模型若多返工两次，总成本反而更高。建议每个任务固定记录以下维度，1–5 分制：</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th style="width:130px">维度</th><th>评分口径</th><th style="width:230px">建议来源</th></tr></thead>
+    <tbody>
+      <tr><td><strong>正确性</strong></td><td>5 = 编译/测试一次通过且符合需求；3 = 有小瑕疵需手改；1 = 方向错误需重写</td><td>单测 / 构建 / 人工复核</td></tr>
+      <tr><td><strong>一次通过率</strong></td><td>同类任务连续 5~10 次测试中无需返工的比例（填 1 或 0 后自动汇总）</td><td>任务日志</td></tr>
+      <tr><td><strong>返工次数</strong></td><td>达到可用结果前追加的对话轮次或重新生成次数</td><td>会话记录</td></tr>
+      <tr><td><strong>Token 效率</strong></td><td>同等质量下输出 token 与推理 token 总量，越低越好</td><td>CodexBar / API usage</td></tr>
+      <tr><td><strong>工具稳定性</strong></td><td>文件编辑、命令执行、MCP 调用是否出错或产生破坏性操作</td><td>运行日志</td></tr>
+      <tr><td><strong>耗时</strong></td><td>从发起到可验收的墙钟时间，长任务按分钟记</td><td>计时</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>五、可直接落地的路由规则</h2>
+  <div class="two">
+    <div class="box">
+      <h3>按任务类型分流</h3>
+      <ul>
+        <li><strong>高难度 bug / 跨模块重构 / 架构决策</strong> → 旗舰档（5.6 Sol max 或 6.3 Astra），一次做对比反复返工便宜。</li>
+        <li><strong>单文件修复、单测补全、文档整理、脚本编写</strong> → Terra / 6.2 Sol 档，单价约一半，质量接近 5.5。</li>
+        <li><strong>批量清洗、格式转换、初筛分类</strong> → Luna 档（$0.20/$1.20），成本可降一个数量级。</li>
+        <li><strong>批量离线任务</strong> → 一律走 Batch API，在所选模型基础上再打五折。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>按计费陷阱防守</h3>
+      <ul>
+        <li><strong>272K 阈值</strong>：单次输入越过即整段会话翻倍，务必先裁剪上下文或拆会话，别把整个代码库一次性塞进去。</li>
+        <li><strong>提示缓存</strong>：稳定 system prompt + 代码库摘要放前面，5.6 Sol 支持显式缓存断点，命中价为输入价 10%。</li>
+        <li><strong>缓存写入费</strong>：5.6 Sol 缓存写入 $6.25/1M（1.25×），短会话别盲目开 12h 有效期。</li>
+        <li><strong>中转验真</strong>：第三方渠道每月做一次「同题对照」抽检，确认名义模型未被替换。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="notes" style="margin-top:22px">
+    <strong>下一步：</strong>连续 7 天、每天选 2~3 个真实任务，把 CodexBar 的 token 数填入上表「实测记录」列并打质量分。
+    一周后你就有了一份<strong>带真实数字、可公开、能直接给团队做账单体检</strong>的对照表 —— 这是第一份可复用资产，也是获客入口。
+  </div>
+
+  <h2>五、账单体检 v1.0（导入账单 CSV → 自动判定异常 → 导出客户版报告）</h2>
+  <div class="notes">
+    本模块与 <span class="formula">scripts/audit_engine.py</span> 同口径，实现 SPEC v0.2 的
+    <span class="formula">R5 → R1 → R2 → R6 → R3 → R4 → R7</span> 逐级扣减（每条在上一步剩余基数上计算，禁止重复累加）。
+    所有计算在本地浏览器完成，不上传文件；未核价 / 冲突版本零估算。
+  </div>
+  <div class="toolbar">
+    <button class="primary" id="auBtnImport">导入账单 CSV / TSV</button>
+    <input type="file" id="auFile" accept=".csv,.tsv,.txt" style="display:none">
+    <button id="auBtnDemo">载入合成边界用例</button>
+    <button id="auBtnExport">导出客户版体检报告</button>
+    <span class="hintline" id="auStatus">尚未导入数据</span>
+  </div>
+  <div id="auWarnings"></div>
+  <div id="auSummary" class="cards"></div>
+  <h3>异常项清单（按扣减顺序，USD）</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>顺序</th><th>规则</th><th>置信度</th><th class="num">命中行数</th><th class="num">基数($)</th><th class="num">节省额($)</th><th class="num">剩余基数($)</th><th>需人工确认的业务约束</th></tr></thead>
+    <tbody id="auFindings"><tr><td colspan="8" class="src">导入账单后显示</td></tr></tbody>
+  </table></div>
+  <h3>方案对比：当前账单 vs 改造后预估（USD / CNY 双口径）</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>档位</th><th>纳入规则</th><th class="num">当前($ / ¥)</th><th class="num">改造后($ / ¥)</th><th class="num">月节省($ / ¥)</th><th class="num">占比</th></tr></thead>
+    <tbody id="auTiers"><tr><td colspan="6" class="src">导入账单后显示</td></tr></tbody>
+  </table></div>
+  <h3>不可计算项清单</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>项</th><th>原因</th><th>需要补充的字段</th></tr></thead>
+    <tbody id="auUnknowns"><tr><td colspan="3" class="src">导入账单后显示</td></tr></tbody>
+  </table></div>
+
+  <div class="foot">
+    <p>数据核验于 2026-12-29。OpenAI 已在 ChatGPT / Codex 侧下线 GPT-5.5（2026-10-14）与 GPT-5.6 Sol（2026-12-23），两者目前仍可通过 API 调用；新项目建议直接评估 GPT-6 系列。</p>
+    <p>页面中「示例用量」为测算假设，非实测数据；「实测记录」列由使用者填写并仅保存在本机浏览器。第三方中转站为独立服务，未获 OpenAI 官方授权，价格与模型真实性请自行核验。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const FX = 7.2;
+  const MODELS = {
+    m55: {in:5.00, cache:0.50, out:30.00},
+    sol: {in:5.00, cache:0.50, out:30.00}
+  };
+  const LONG_CTX = 272000;
+
+  const TASKS = [
+    {name:'单次 bug 定位与修复（单文件）', inK:12, outK:3, cache:20, route:'Terra / 6.2 Sol', m:'5.5 与 5.6 Sol 差距小，优先降档'},
+    {name:'跨文件重构（10–20 文件）', inK:65, outK:12, cache:25, route:'5.6 Sol max', m:'需长链条推理，旗舰档更省返工'},
+    {name:'单元测试生成与补全', inK:25, outK:8, cache:30, route:'Terra / 6.2 Sol', m:'目标明确、可自动验证，无需旗舰'},
+    {name:'代码审查 / PR Review', inK:40, outK:5, cache:20, route:'6.2 Sol', m:'输入为主，缓存命中率影响大'},
+    {name:'技术方案设计与文档撰写', inK:8, outK:6, cache:10, route:'5.6 Sol / 6.3 Astra', m:'输出质量优先'},
+    {name:'长上下文代码库问答（&gt;272K）', inK:320, outK:4, cache:40, route:'先裁剪上下文', m:'触发 2×/1.5× 加价，先拆会话'},
+    {name:'多步 Agent 任务（修复+测试+迭代）', inK:180, outK:25, cache:35, route:'5.6 Sol / 6.3 Astra', m:'重输入+多轮，务必开缓存'},
+    {name:'批量数据清洗脚本', inK:15, outK:5, cache:15, route:'Luna + Batch', m:'可批处理，成本降一个量级'}
+  ];
+
+  // 首轮 48 条真实 CLI 实测（8 类 × 3 模型 × 2 轮）的均值，见 data/tasks.csv
+  const DEFAULT_ACT = [
+    {inK:17.4,outK:0.12,cache:0,pass:1,rework:0,score:5},
+    {inK:17.4,outK:0.53,cache:28.1,pass:1,rework:0,score:5},
+    {inK:17.4,outK:0.57,cache:14.1,pass:1,rework:1,score:4},
+    {inK:17.4,outK:1.03,cache:14.0,pass:1,rework:0.7,score:4.33},
+    {inK:17.7,outK:1.4,cache:3.4,pass:1,rework:0,score:5},
+    {inK:17.4,outK:0.28,cache:27.9,pass:1,rework:0,score:5},
+    {inK:17.4,outK:0.19,cache:30.5,pass:1,rework:0,score:5},
+    {inK:17.4,outK:0.12,cache:28.1,pass:1,rework:0,score:5}
+  ];
+  const KEY = 'ai_cost_compare_v1';
+  let state = {relay:{in:2.50,out:14.00,cache:0.20}, rows:TASKS.map((t,i)=>({inK:t.inK,outK:t.outK,cache:t.cache,
+      actIn:DEFAULT_ACT[i].inK,actOut:DEFAULT_ACT[i].outK,actCache:DEFAULT_ACT[i].cache,
+      pass:DEFAULT_ACT[i].pass,rework:DEFAULT_ACT[i].rework,score:DEFAULT_ACT[i].score}))};
+  try{
+    const saved = JSON.parse(localStorage.getItem(KEY)||'null');
+    if(saved && saved.rows && saved.rows.length===TASKS.length){
+      state=saved;
+      if(!state.relay) state.relay={in:2.50,out:14.00,cache:0.20};
+      state.rows.forEach(r=>{ if(r.actCache===undefined) r.actCache=''; });
+    }
+  }catch(e){}
+
+  function persist(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
+
+  // 口径：长上下文按官方规则对输入×2、输出×1.5；缓存命中价按未翻倍的缓存单价近似，
+  // 第三方中转是否同步应用 2×/1.5× 以实际账单为准；多轮累计输入仅作估算，单次阈值以逐请求账单为准。
+  function cost(model, inTok, outTok, cachePct, longCtx){
+    const cin = longCtx ? model.in*2 : model.in;
+    const cout = longCtx ? model.out*1.5 : model.out;
+    const hit = Math.min(100,Math.max(0,cachePct))/100;
+    return (inTok/1e6)*(cin*(1-hit)+model.cache*hit) + (outTok/1e6)*cout;
+  }
+  function relayCost(r, inTok, outTok, cachePct, longCtx){
+    const cin = longCtx ? r.in*2 : r.in;
+    const cout = longCtx ? r.out*1.5 : r.out;
+    const hit = Math.min(100,Math.max(0,cachePct))/100;
+    return (inTok/1e6)*(cin*(1-hit)+r.cache*hit) + (outTok/1e6)*cout;
+  }
+  const fmt = (n,d=2)=> Number.isFinite(n) ? n.toFixed(d) : '—';
+  const blank = v => (v===''||v===undefined||v===null) ? '' : v;
+
+  function cellInput(row, field, cls, step, min, max){
+    return '<input type="number" class="'+cls+'" data-field="'+field+'" value="'+
+      (row[field]===''?'':row[field])+'" step="'+(step||1)+'" min="'+(min||0)+'"'+
+      (max!==undefined?' max="'+max+'"':'')+'>';
+  }
+
+  function calcRow(i){
+    const r = state.rows[i];
+    const inTok = (Number(r.inK)||0)*1000, outTok = (Number(r.outK)||0)*1000;
+    const lc = inTok > LONG_CTX;
+    const cache = Number(r.cache)||0;
+    const c55 = cost(MODELS.m55,inTok,outTok,cache,lc);
+    const csol = cost(MODELS.sol,inTok,outTok,cache,lc);
+    const cr = relayCost(state.relay,inTok,outTok,cache,lc);
+    const actIn = (Number(r.actIn)||0)*1000, actOut = (Number(r.actOut)||0)*1000;
+    const actCache = blank(r.actCache)!=='' ? Number(r.actCache)||0 : cache;
+    const actCost = (blank(r.actIn)!=='' && blank(r.actOut)!=='')
+      ? relayCost(state.relay,actIn,actOut,actCache,actIn>LONG_CTX) : null;
+    return {c55,csol,cr,actCost,lc};
+  }
+
+  function updateRow(i){
+    const tr = document.getElementById('taskBody').children[i];
+    if(!tr) return;
+    const c = calcRow(i);
+    tr.querySelector('[data-calc="c55"]').textContent = fmt(c.c55,3);
+    tr.querySelector('[data-calc="csol"]').textContent = fmt(c.csol,3);
+    tr.querySelector('[data-calc="cr"]').innerHTML = '<strong>'+fmt(c.cr,2)+'</strong>';
+    tr.querySelector('[data-calc="route"]').innerHTML =
+      '<span class="tag tag-blue">'+TASKS[i].route+'</span>'+(c.lc?' <span class="tag tag-amber">超272K</span>':'');
+    tr.querySelector('[data-calc="act"]').innerHTML =
+      c.actCost===null?'<span class="src">待填</span>':'<strong>'+fmt(c.actCost,2)+'</strong>';
+  }
+
+  function updateSummary(){
+    const officialRMB = MODELS.sol.in*FX, officialOutRMB = MODELS.sol.out*FX;
+    document.getElementById('relayRatio').textContent =
+      Math.round((state.relay.in/officialRMB)*100)+'% ~ '+Math.round((state.relay.out/officialOutRMB)*100)+'%';
+    let sum55=0, sumR=0, filled=0, pass=0, rework=0, score=0, scored=0;
+    state.rows.forEach((r,i)=>{
+      const c = calcRow(i);
+      sum55 += c.c55*FX;
+      sumR += c.cr;
+      if(blank(r.actIn)!=='' && blank(r.actOut)!=='') filled++;
+      if(blank(r.pass)!=='') pass+=Number(r.pass)||0;
+      if(blank(r.rework)!=='') rework+=Number(r.rework)||0;
+      if(blank(r.score)!==''){score+=Number(r.score)||0; scored++;}
+    });
+    const savePct = sum55>0 ? (1-sumR/sum55)*100 : 0;
+    let txt = '示例用量合计：官方 5.5 ≈ ¥'+fmt(sum55,1)+' → 你的中转 ≈ ¥'+fmt(sumR,1)+'（省 '+fmt(savePct,1)+'%）';
+    if(filled>0) txt += ' ｜ 已填实测 '+filled+' 行，一次通过 '+pass+'/'+filled+'，累计返工 '+rework+' 次'+(scored>0?'，均分 '+(score/scored).toFixed(1):'');
+    document.getElementById('summaryLine').textContent = txt;
+  }
+
+  function refreshAll(){
+    for(let i=0;i<TASKS.length;i++) updateRow(i);
+    updateSummary();
+  }
+
+  function render(){
+    const body = document.getElementById('taskBody');
+    body.innerHTML = TASKS.map((t,i)=>{
+      const r = state.rows[i], c = calcRow(i);
+      return '<tr>'+
+        '<td><strong>'+t.name+'</strong><div class="src">'+t.m+'</div></td>'+
+        '<td class="num editable">'+cellInput(r,'inK','',1,0)+'</td>'+
+        '<td class="num editable">'+cellInput(r,'outK','',1,0)+'</td>'+
+        '<td class="num editable">'+cellInput(r,'cache','',5,0,100)+'</td>'+
+        '<td class="num" data-calc="c55">'+fmt(c.c55,3)+'</td>'+
+        '<td class="num" data-calc="csol">'+fmt(c.csol,3)+'</td>'+
+        '<td class="num" data-calc="cr"><strong>'+fmt(c.cr,2)+'</strong></td>'+
+        '<td data-calc="route"><span class="tag tag-blue">'+t.route+'</span>'+(c.lc?' <span class="tag tag-amber">超272K</span>':'')+'</td>'+
+        '<td class="num editable">'+cellInput(r,'actIn','',1,0)+'</td>'+
+        '<td class="num editable">'+cellInput(r,'actOut','',1,0)+'</td>'+
+        '<td class="num editable">'+cellInput(r,'actCache','',5,0,100)+'</td>'+
+        '<td class="num" data-calc="act">'+(c.actCost===null?'<span class="src">待填</span>':'<strong>'+fmt(c.actCost,2)+'</strong>')+'</td>'+
+        '<td class="ctr editable">'+cellInput(r,'pass','',1,0,1)+'</td>'+
+        '<td class="num editable">'+cellInput(r,'rework','',1,0)+'</td>'+
+        '<td class="num editable">'+cellInput(r,'score','',1,1,5)+'</td>'+
+      '</tr>';
+    }).join('');
+    updateSummary();
+  }
+
+  document.addEventListener('input',function(e){
+    const el=e.target;
+    if(el.id==='relayIn'){state.relay.in=Number(el.value)||0;persist();refreshAll();return;}
+    if(el.id==='relayOut'){state.relay.out=Number(el.value)||0;persist();refreshAll();return;}
+    if(el.id==='relayCache'){state.relay.cache=Number(el.value)||0;persist();refreshAll();return;}
+    if(el.dataset && el.dataset.field){
+      const tr=el.closest('tr'), idx=Array.from(document.getElementById('taskBody').children).indexOf(tr);
+      if(idx<0) return;
+      state.rows[idx][el.dataset.field]=el.value;
+      persist();
+      updateRow(idx);
+      updateSummary();
+    }
+  });
+
+  document.getElementById('btnReset').addEventListener('click',function(){
+    if(!confirm('确定清空已填实测数据并恢复默认示例？')) return;
+    state={relay:{in:2.50,out:14.00,cache:0.20}, rows:TASKS.map((t,i)=>({inK:t.inK,outK:t.outK,cache:t.cache,
+      actIn:DEFAULT_ACT[i].inK,actOut:DEFAULT_ACT[i].outK,actCache:DEFAULT_ACT[i].cache,
+      pass:DEFAULT_ACT[i].pass,rework:DEFAULT_ACT[i].rework,score:DEFAULT_ACT[i].score}))};
+    persist();
+    document.getElementById('relayIn').value=2.50;
+    document.getElementById('relayOut').value=14.00;
+    document.getElementById('relayCache').value=0.20;
+    render();
+  });
+  document.getElementById('btnPrint').addEventListener('click',function(){window.print();});
+  function parseCSV(text){
+    const rows=[]; let row=[], cell='', q=false;
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(q){ if(c==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=c; }
+      else if(c==='"') q=true;
+      else if(c===','){ row.push(cell); cell=''; }
+      else if(c==='\n'){ row.push(cell.replace(/\r$/,'')); rows.push(row); row=[]; cell=''; }
+      else cell+=c;
+    }
+    if(cell!==''||row.length){ row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function importCsv(text){
+    const rows=parseCSV(text.replace(/^\uFEFF/,''));
+    if(rows.length<2){ alert('CSV 无数据行'); return; }
+    const head=rows[0].map(s=>s.trim()), idx=n=>head.indexOf(n);
+    const iType=idx('任务类型'), iIn=idx('输入tok'), iOut=idx('输出tok'), iCache=idx('缓存命中%'),
+          iPass=idx('一次通过'), iRework=idx('返工次数'), iScore=idx('质量分1-5');
+    if(iType<0||iIn<0||iOut<0){ alert('CSV 缺少必需列：任务类型 / 输入tok / 输出tok'); return; }
+    let count=0;
+    rows.slice(1).forEach(r=>{
+      if(!r||r.length<3) return;
+      const rawType=(r[iType]||'').trim();
+      const ti=TASKS.findIndex(t=>t.name.split('（')[0]===rawType.split('（')[0]);
+      if(ti<0) return;
+      const row=state.rows[ti];
+      row.actIn=String(Math.round((Number(r[iIn])||0)/100));
+      row.actOut=String(Math.round((Number(r[iOut])||0)/100));
+      if(iCache>=0&&r[iCache]!=='') row.actCache=r[iCache].trim();
+      if(iPass>=0&&r[iPass]!=='') row.pass=r[iPass].trim();
+      if(iRework>=0&&r[iRework]!=='') row.rework=r[iRework].trim();
+      if(iScore>=0&&r[iScore]!=='') row.score=r[iScore].trim();
+      count++;
+    });
+    if(!count){ alert('未匹配到任何基线任务类型'); return; }
+    persist(); render();
+    alert('已导入 '+count+' 条实测记录（同一任务多模型以最后一条为准）。');
+  }
+  document.getElementById('btnImport').addEventListener('click',function(){
+    document.getElementById('fileCsv').click();
+  });
+  document.getElementById('fileCsv').addEventListener('change',function(e){
+    const f=e.target.files&&e.target.files[0];
+    if(!f) return;
+    const reader=new FileReader();
+    reader.onload=function(){ importCsv(String(reader.result||'')); };
+    reader.readAsText(f,'UTF-8');
+    e.target.value='';
+  });
+  document.getElementById('btnExport').addEventListener('click',function(){
+    const lines=['# 常用任务成本-质量对照表｜GPT-5.5 vs GPT-5.6 Sol','',
+      '> 定价核验日期：2026-12-29；示例用量为假设值，实测列由本人填写。','',
+      '## 一、官方 API 定价（USD / 1M tokens）','',
+      '| 模型 | 输入 | 缓存输入 | 输出 | Batch | 备注 |',
+      '|---|---:|---:|---:|---:|---|',
+      '| gpt-5.5 | $5.00 | $0.50 | $30.00 | $2.50/$15.00 | >272K 输入整段会话×2/×1.5 |',
+      '| gpt-5.6-sol | $5.00 | $0.50 | $30.00 | $2.50/$15.00 | 缓存写入 $6.25；支持 max/ultra |',
+      '| gpt-5.6-terra | $2.00 | $0.20 | $12.00 | $1.00/$6.00 | 质量对标 5.5 |',
+      '| gpt-5.6-luna | $0.20 | $0.02 | $1.20 | $0.10/$0.60 | 大批量简单任务 |',
+      '| gpt-6.2-sol | $2.00 | $0.10 | $10.00 | $1.00/$5.00 | 新一代均衡档 |',
+      '| gpt-6.3-astra | $8.00 | $0.40 | $40.00 | $4.00/$20.00 | 当前旗舰 |','',
+      '## 二、任务成本与实测记录','',
+      '> 中转结算单价（¥/1M tokens）：输入 '+state.relay.in+'、输出 '+state.relay.out+'、缓存读取 '+state.relay.cache+'；汇率按 ¥'+FX+' = $1。','',
+      '| 任务 | 示例输入(K) | 示例输出(K) | 缓存(%) | 5.5官方($) | 5.6Sol官方($) | 中转(¥) | 推荐路由 | 实测输入(K) | 实测输出(K) | 实测缓存(%) | 实测成本(¥) | 一次通过 | 返工 | 质量分 |',
+      '|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|:---:|---:|---:|'];
+    state.rows.forEach((r,i)=>{
+      const c = calcRow(i);
+      const actCache = blank(r.actCache);
+      const act = c.actCost===null ? '' : fmt(c.actCost,2);
+      lines.push('| '+TASKS[i].name.replace(/&gt;/g,'>')+' | '+blank(r.inK)+' | '+blank(r.outK)+' | '+blank(r.cache)+' | '+fmt(c.c55,3)+' | '+fmt(c.csol,3)+
+        ' | '+fmt(c.cr,2)+' | '+TASKS[i].route+' | '+blank(r.actIn)+' | '+blank(r.actOut)+' | '+actCache+' | '+act+
+        ' | '+blank(r.pass)+' | '+blank(r.rework)+' | '+blank(r.score)+' |');
+    });
+    lines.push('','## 三、路由与防守要点','',
+      '- 旗舰档用于高难度 bug / 跨模块重构；Terra / 6.2 Sol 用于单文件修复、单测、文档；Luna + Batch 用于批量离线任务。',
+      '- 单次输入超过 272K 时整段会话输入×2、输出×1.5，优先裁剪上下文或拆会话。',
+      '- 稳定前缀开显式缓存断点（命中价为输入价 10%）；注意 5.6 Sol 缓存写入 $6.25/1M。',
+      '- 第三方中转无官方 SLA，需按月做同题验真抽检。','',
+      '### 计费假设（复算口径）','',
+      '- 成本 = 输入/1M×(输入价×(1−命中率)+缓存价×命中率) + 输出/1M×输出价；输入 >272K 时官方口径输入×2、输出×1.5。',
+      '- 长上下文下缓存命中价按未翻倍的缓存单价近似；中转是否同步应用 2×/1.5× 以实际账单为准。',
+      '- 表中「示例输入/输出」为多轮累计估算，单次长上下文阈值以逐请求账单为准；实测缓存率未填时回退到示例缓存率。',
+      '- 实测成本仅在「实测输入」与「实测输出」均填写时计算。','',
+      '数据来源：OpenAI 官方模型文档与定价页（核验于 2026-12-29）。');
+    const blob=new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='模型成本-质量对照表.md';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  });
+
+  document.getElementById('relayIn').value=state.relay.in;
+  document.getElementById('relayOut').value=state.relay.out;
+  document.getElementById('relayCache').value=state.relay.cache;
+  render();
+})();
+</script>
+<script>
+/* 账单体检 v1.0：与 scripts/audit_engine.py 同口径（SPEC v0.2） */
+(function(){
+  const FX=7.2, LONG=272000;
+  const ORDER=['R5','R1','R2','R6','R3','R4','R7'];
+  const CONF={R5:'高',R1:'高',R2:'中',R6:'中',R3:'中',R4:'高',R7:'低'};
+  const NAME={R5:'REPEAT_RETRY',R1:'LONG_CTX_SPIKE',R2:'CACHE_LOW_HIT',R6:'CACHE_WRITE_ABUSE',
+              R3:'OVERPROVISIONED_MODEL',R4:'NO_BATCH',R7:'OUTPUT_BLOAT'};
+  const PRICING={
+    'gpt-6.3-astra':{in:8,out:40,cache:0.4},'gpt-6.2-astra':{in:8,out:40,cache:0.4},
+    'gpt-6.2-sol':{in:2,out:10,cache:0.1},'gpt-6.1-sol':{in:2,out:10,cache:0.1},
+    'gpt-6.1-terra':{in:1,out:5,cache:null},'gpt-6-astra':{in:10,out:50,cache:1},
+    'gpt-6-sol':{in:4,out:20,cache:0.4},'gpt-6-luna':{in:0.1,out:0.5,cache:0.01},
+    'gpt-5.6-sol':{in:5,out:30,cache:0.5},'gpt-5.6-terra':{in:2,out:12,cache:0.2},
+    'gpt-5.6-luna':{in:0.2,out:1.2,cache:0.02},
+    'claude-opus-5-6':{in:4,out:20,cache:null},'claude-sonnet-5-6':{in:2,out:10,cache:null},
+    'claude-fable-5-2':{in:8,out:40,cache:null},'claude-opus-5-5':{in:4,out:20,cache:null},
+    'claude-sonnet-5-5':{in:2,out:10,cache:null},'claude-fable-5':{in:10,out:50,cache:null},
+    'gemini-4-neon':{in:3,out:15,cache:null},'gemini-4-carbon':{in:4,out:20,cache:null},
+    'gemini-4-hydrogen':{in:1.5,out:7.5,cache:null},'gemini-3.8-flash':{in:0.75,out:3.75,cache:null}
+  };
+  const FLAGSHIP=new Set(['claude-opus-5-6','claude-opus-5-5','claude-fable-5','claude-fable-5-2',
+    'gpt-6.3-astra','gpt-6.2-astra','gpt-6-astra','gpt-5.6-sol','gemini-4-neon','gemini-4-carbon']);
+  const R3TARGET={'claude-opus-5-6':'claude-sonnet-5-6','claude-opus-5-5':'claude-sonnet-5-5',
+    'claude-fable-5':'claude-sonnet-5-5','claude-fable-5-2':'claude-sonnet-5-6',
+    'gpt-6.3-astra':'gpt-6.2-sol','gpt-6.2-astra':'gpt-6.2-sol','gpt-6-astra':'gpt-6.2-sol',
+    'gpt-5.6-sol':'gpt-5.6-terra','gemini-4-neon':'gemini-4-hydrogen','gemini-4-carbon':'gemini-4-hydrogen'};
+  const ALIASES={
+    timestamp:['timestamp','created_at','时间','创建时间'],
+    model:['model','model_id','模型','模型名称','模型id'],
+    effort:['effort','推理档位','档位'],
+    input_tokens:['input_tokens','prompt_tokens','输入tokens','输入','输入tok'],
+    output_tokens:['output_tokens','completion_tokens','输出tokens','输出','输出tok'],
+    cached_tokens:['cached_tokens','prompt_tokens_details.cached_tokens','缓存命中','缓存tokens','缓存命中tok'],
+    cache_write_tokens:['cache_write_tokens','缓存写入','缓存写入tok'],
+    cost:['cost','total_cost','费用','金额'],
+    currency:['currency','币种'],
+    request_id:['request_id','id','请求id','订单号'],
+    task_type:['task_type','任务类型','标签'],
+    input_summary:['input_summary','输入摘要']
+  };
+  const $=id=>document.getElementById(id);
+  let last=null;
+
+  function parseCSV(text){
+    const t=String(text||'').replace(/^\ufeff/,'');
+    const delim=(t.split('\n')[0]||'').split('\t').length>(t.split('\n')[0]||'').split(',').length?'\t':',';
+    const rows=[]; let row=[],cur='',q=false;
+    for(let i=0;i<t.length;i++){
+      const c=t[i];
+      if(q){ if(c==='"'){ if(t[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+      else if(c==='"') q=true;
+      else if(c===delim){ row.push(cur); cur=''; }
+      else if(c==='\n'){ row.push(cur.replace(/\r$/,'')); rows.push(row); row=[]; cur=''; }
+      else cur+=c;
+    }
+    if(cur!==''||row.length){row.push(cur.replace(/\r$/,''));rows.push(row);}
+    return rows.filter(r=>r.some(x=>String(x).trim()!==''));
+  }
+  function norm(h){return String(h||'').trim().toLowerCase().replace(/\s+/g,'');}
+  function base(h){return norm(h).replace(/\(k\)|\(1m\)|\(m\)|\([a-z]+\)$/,'');}
+  function toInt(v,mult){
+    if(v===undefined||v===null||String(v).trim()==='') return 0;
+    let s=String(v).trim().replace(/,/g,'');
+    let m=mult;
+    if(/k$/i.test(s)){m=1000;s=s.slice(0,-1);} else if(/m$/i.test(s)){m=1000000;s=s.slice(0,-1);}
+    const n=Number(s);
+    return Number.isFinite(n)?Math.round(n*m):0;
+  }
+  function load(text){
+    const raw=parseCSV(text);
+    if(raw.length<2) throw new Error('CSV 至少需要表头与一行数据');
+    const head=raw[0], hmap={};
+    Object.keys(ALIASES).forEach(k=>{
+      for(const a of ALIASES[k]) for(const h of head){
+        if(norm(h)===norm(a)||base(h)===norm(a)){hmap[k]=h;return;}
+      }
+    });
+    let mult=1, unitHints=[];
+    head.forEach(h=>{
+      if(/\(k\)|_k|千/i.test(h)){mult=1000;unitHints.push('表头含 K，token 自动 ×1000');}
+      else if(/\(1m\)|\(m\)/i.test(h)){mult=1000000;unitHints.push('表头含 1M，token 自动 ×1,000,000');}
+    });
+    const hasRid=head.some(h=>['request_id','id','请求id','订单号'].includes(norm(h)));
+    const granularity=hasRid?'request':'aggregate';
+    const rows=[],warnings=[],excluded=[];
+    raw.slice(1).forEach((r,idx)=>{
+      const g=k=>(hmap[k]!==undefined&&r[head.indexOf(hmap[k])]!==undefined)?String(r[head.indexOf(hmap[k])]).trim():'';
+      const inp=toInt(g('input_tokens'),mult),out=toInt(g('output_tokens'),mult);
+      const hit=toInt(g('cached_tokens'),mult),cw=toInt(g('cache_write_tokens'),mult);
+      if(!g('model')||inp<=0){excluded.push('第 '+(idx+2)+' 行：缺模型名或输入 tokens ≤ 0');return;}
+      if(hit<0||hit>inp){excluded.push('第 '+(idx+2)+' 行：缓存命中量越界 [0, 输入]');return;}
+      if(inp>LONG) warnings.push('第 '+(idx+2)+' 行：输入 '+inp+' tok 超过 272K，触发 ×2/×1.5 加价');
+      const cost=g('cost')!==''?Number(g('cost')):null;
+      rows.push({line:idx+2,timestamp:g('timestamp'),model:g('model'),effort:g('effort')||'未标注',
+        input_tokens:inp,output_tokens:out,cached_tokens:hit,cache_write_tokens:cw,
+        cost:Number.isFinite(cost)?cost:null,request_id:g('request_id'),task_type:g('task_type'),
+        input_summary:g('input_summary'),base_cost:0,remaining:0,priced:false});
+    });
+    if(!hmap.model||!hmap.input_tokens||!hmap.output_tokens)
+      warnings.push('缺少必需列：模型 / 输入 tokens / 输出 tokens');
+    if(!hmap.cached_tokens) warnings.push('缺少缓存命中列，R2 缓存低命中仅提示');
+    if(!hmap.request_id) warnings.push('缺少一致脱敏的请求ID，粒度按聚合处理，R5/R1/R3/R4/R7 跳过');
+    if(!hmap.cache_write_tokens) warnings.push('缺少缓存写入列，R6 跳过');
+    if(!hmap.timestamp) warnings.push('缺少时间戳，周期折算与 R6 跳过');
+    return {rows,meta:{granularity,excluded,unitHints,warnings}};
+  }
+  function formulaCost(r,p){
+    const inp=r.input_tokens,out=r.output_tokens,hit=r.cached_tokens,lc=inp>LONG;
+    const cin=p.in*(lc?2:1),cout=p.out*(lc?1.5:1);
+    const cr=p.cache!==null?p.cache:cin*0.1;
+    const h=inp?Math.min(1,Math.max(0,hit/inp)):0;
+    return (inp/1e6)*(cin*(1-h)+cr*h)+(out/1e6)*cout;
+  }
+  function classify(r){
+    if(r.task_type) return r.task_type;
+    if(r.input_tokens>LONG) return '长上下文问答';
+    if(r.output_tokens>15000) return '多步 Agent 任务';
+    if(r.output_tokens<1500&&r.input_tokens<40000) return '单文件修复 / 代码审查';
+    return '其他';
+  }
+  function run(text){
+    const {rows,meta}=load(text);
+    let unpriced=0;
+    rows.forEach(r=>{
+      r.category=classify(r);
+      const p=PRICING[r.model];
+      if(!p){unpriced++;r.base_cost=0;r.remaining=0;r.priced=false;}
+      else{r.price=p;r.base_cost=formulaCost(r,p);r.remaining=r.base_cost;r.priced=true;}
+    });
+    const priced=rows.filter(r=>r.priced);
+    let D=null;
+    const ts=rows.map(r=>r.timestamp).filter(Boolean).map(t=>Date.parse(t)).filter(Number.isFinite);
+    if(ts.length>=2) D=Math.max(1,Math.round((Math.max(...ts)-Math.min(...ts))/86400000));
+    const factor=D?30/D:null;
+    const totalIn=rows.reduce((s,r)=>s+r.input_tokens,0);
+    const totalInMonth=factor?totalIn*factor:totalIn*30;
+    const f={};
+    ORDER.forEach(k=>f[k]={rule:k,name:NAME[k],conf:CONF[k],hits:0,base:0,saving:0,remaining:0,constraints:''});
+    const unknowns=meta.warnings.map(w=>[w,'数据校验提示','补齐对应字段']);
+    unknowns.push(['缓存命中目标（R2 节省额）','缺同前缀历史命中率样本，h*=0，仅提示不计节省','同前缀请求命中率样本（≥10 条）']);
+    if(unpriced) unknowns.push(['未核价版本成本',unpriced+' 行无已核实单价，零估算','官方或客户实际结算价']);
+    const cut=(k,r,amt)=>{
+      const c=Math.min(r.remaining,Math.max(0,amt));
+      if(c<=1e-9) return;
+      f[k].hits++;f[k].base+=r.remaining;f[k].saving+=c;r.remaining-=c;
+    };
+    if(meta.granularity==='request'){
+      f.R5.constraints='是否属于业务必要重试';
+      const seen=new Map();
+      priced.forEach(r=>{
+        if(!r.request_id) return;
+        if(seen.has(r.request_id)) cut('R5',r,r.base_cost);
+        else seen.set(r.request_id,r);
+      });
+      f.R1.constraints='会话语义是否允许拆分';
+      priced.forEach(r=>{
+        if(r.input_tokens<=LONG||r.remaining<=0) return;
+        const n=Math.ceil(r.input_tokens/LONG),part=r.input_tokens/n;
+        if(n<2||part>LONG) return;
+        const p=r.price,h=r.cached_tokens/r.input_tokens;
+        const cin=p.in*(part>LONG?2:1),cout=p.out*(part>LONG?1.5:1);
+        const cr=p.cache!==null?p.cache:cin*0.1;
+        const one=(part/1e6)*(cin*(1-h)+cr*h)+(r.output_tokens/n/1e6)*cout;
+        cut('R1',r,r.remaining-n*one);
+      });
+      const low=priced.filter(r=>r.cached_tokens/r.input_tokens<0.2);
+      f.R2.hits=low.length;f.R2.base=low.reduce((s,r)=>s+r.remaining,0);
+      f.R2.constraints='是否存在稳定前缀可缓存；h* 须由同前缀历史样本 P90 实测后代入';
+      f.R6.constraints='是否需要 12h 长有效期';
+      f.R3.constraints='客户是否要求旗舰档质量；须先做 ≥10 条同题 A/B';
+      priced.forEach(r=>{
+        if(!FLAGSHIP.has(r.model)||r.output_tokens>=1500||r.input_tokens>=40000||r.remaining<=0) return;
+        const tgt=R3TARGET[r.model],pt=tgt?PRICING[tgt]:null;
+        if(!pt) return;
+        cut('R3',r,r.base_cost-formulaCost(r,pt));
+      });
+      f.R4.constraints='任务是否可离线延迟';
+      priced.forEach(r=>{ if(r.category.includes('批量数据清洗')) cut('R4',r,r.remaining*0.5); });
+      const byCat={};
+      priced.forEach(r=>{(byCat[r.category]=byCat[r.category]||[]).push(r.output_tokens);});
+      const p90={};
+      Object.keys(byCat).forEach(c=>{
+        const v=byCat[c].slice().sort((a,b)=>a-b);
+        const med=v.length%2?v[Math.floor(v.length/2)]:(v[v.length/2-1]+v[v.length/2])/2;
+        if(v.length>=10&&med>0) p90[c]=v[Math.ceil(0.9*v.length)-1];
+      });
+      priced.forEach(r=>{
+        const q=p90[r.category];
+        if(q===undefined||r.output_tokens<=q||r.remaining<=0) return;
+        cut('R7',r,(r.output_tokens-q)/1e6*r.price.out);
+      });
+    }else{
+      unknowns.unshift(['逐请求规则（R1/R3/R4/R5/R7）','聚合粒度，单次阈值规则跳过并标注低置信度','逐请求明细']);
+    }
+    ORDER.forEach(k=>f[k].remaining=f[k].base-f[k].saving);
+    const base=priced.reduce((s,r)=>s+r.base_cost,0);
+    const tiers={};
+    [['保守档',['R5','R1','R4']],['中性档',['R5','R1','R4','R2','R6','R3']],['乐观档',ORDER]].forEach(([n,ks])=>{
+      const s=ks.reduce((a,k)=>a+f[k].saving,0);
+      tiers[n]={rules:ks,period:s,monthly:factor?s*factor:null,pct:base?s/base*100:0};
+    });
+    return {rows,meta,f,tiers,unknowns,base,D,factor,totalIn,
+      totalOut:rows.reduce((s,r)=>s+r.output_tokens,0),
+      totalHit:rows.reduce((s,r)=>s+r.cached_tokens,0)};
+  }
+  function esc(s){return String(s===undefined||s===null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  const f2=n=>Number(n||0).toFixed(2),f4=n=>Number(n||0).toFixed(4);
+  function render(res){
+    $('auStatus').textContent='已分析 '+res.rows.length+' 行｜粒度：'+(res.meta.granularity==='request'?'逐请求明细':'聚合汇总（低置信度）');
+    const warns=(res.meta.excluded||[]).concat(res.meta.unitHints||[]);
+    $('auWarnings').innerHTML=warns.length?'<div class="notes" style="border-color:#fcd34d;background:#fffbeb">'+warns.map(w=>'• '+esc(w)).join('<br>')+'</div>':'';
+    const totalSave=ORDER.reduce((s,k)=>s+res.f[k].saving,0);
+    $('auSummary').innerHTML=[
+      ['有效行数',String(res.rows.length),res.meta.granularity==='request'?'逐请求明细':'聚合汇总（低置信度）'],
+      ['复算基线费用','$'+f4(res.base),'≈ ¥'+f2(res.base*FX)],
+      ['周期节省（全规则）','$'+f4(totalSave),'≈ ¥'+f2(totalSave*FX)],
+      ['月节省（中性档）',res.tiers['中性档'].monthly!==null?'$'+f4(res.tiers['中性档'].monthly):'未折算',
+       res.tiers['中性档'].monthly!==null?'≈ ¥'+f2(res.tiers['中性档'].monthly*FX):'缺时间戳或 D 未知']
+    ].map(c=>'<div class="card"><div class="lbl">'+c[0]+'</div><div class="val">'+c[1]+'</div><div class="hint">'+c[2]+'</div></div>').join('');
+    $('auFindings').innerHTML=ORDER.map((k,i)=>{
+      const x=res.f[k];
+      return '<tr><td>'+(i+1)+'</td><td>'+x.name+' <span class="src">'+k+'</span></td><td>'+x.conf+'</td>'+
+        '<td class="num">'+x.hits+'</td><td class="num">'+f4(x.base)+'</td><td class="num"><strong>'+f4(x.saving)+'</strong></td>'+
+        '<td class="num">'+f4(x.remaining)+'</td><td>'+esc(x.constraints)+'</td></tr>';
+    }).join('');
+    $('auTiers').innerHTML=Object.keys(res.tiers).map(n=>{
+      const t=res.tiers[n],after=res.base-t.period;
+      const m=t.monthly!==null?'$'+f4(t.monthly)+' / ¥'+f2(t.monthly*FX):'未折算';
+      return '<tr><td><strong>'+n+'</strong></td><td class="src">'+t.rules.join('+')+'</td>'+
+        '<td class="num">$'+f4(res.base)+' / ¥'+f2(res.base*FX)+'</td>'+
+        '<td class="num">$'+f4(after)+' / ¥'+f2(after*FX)+'</td>'+
+        '<td class="num"><strong>'+m+'</strong></td><td class="num">'+t.pct.toFixed(1)+'%</td></tr>';
+    }).join('');
+    $('auUnknowns').innerHTML=res.unknowns.length?res.unknowns.map(u=>'<tr><td>'+esc(u[0])+'</td><td>'+esc(u[1])+'</td><td>'+esc(u[2])+'</td></tr>').join(''):'<tr><td colspan="3" class="src">无</td></tr>';
+  }
+  function reportMD(res){
+    const L=['# AI 账单体检报告','','> 生成日期：2026-12-29｜定价核验：2026-12-29（`data/pricing.json`）｜本地离线复算，不含客户名称、API Key、邮箱、IP、原始 request_id','',
+      '## 0. 报告元信息','','| 项目 | 内容 |','|---|---|',
+      '| 数据粒度 | `'+res.meta.granularity+'` |',
+      '| 账单跨度 D | '+(res.D||'未知（未折算）')+' 天 |',
+      '| 有效行数 | '+res.rows.length+' |',
+      '| 汇率 | ¥'+FX+' = $1 |','',
+      '## 1. 账单概览','','| 指标 | 数值 |','|---|---:|',
+      '| 总输入 tokens（含缓存命中） | '+res.totalIn+' |',
+      '| 缓存命中 tokens | '+res.totalHit+' |',
+      '| 总输出 tokens | '+res.totalOut+' |',
+      '| 复算基线费用 | $'+f4(res.base)+'（≈ ¥'+f2(res.base*FX)+'） |','',
+      '## 2. 异常项清单（扣减顺序 R5 → R1 → R2 → R6 → R3 → R4 → R7）','',
+      '| 规则 | 置信度 | 命中行数 | 基数($) | 节省额($) | 剩余基数($) | 需人工确认的业务约束 |',
+      '|---|---|---:|---:|---:|---:|---|'];
+    ORDER.forEach(k=>{const x=res.f[k];L.push('| '+x.name+' `'+k+'` | '+x.conf+' | '+x.hits+' | '+f4(x.base)+' | '+f4(x.saving)+' | '+f4(x.remaining)+' | '+x.constraints+' |');});
+    L.push('','## 3. 节省测算汇总','','| 档位 | 纳入规则 | 周期内节省($) | 月节省($) | 占基线比例 |','|---|---|---:|---:|---:|');
+    Object.keys(res.tiers).forEach(n=>{const t=res.tiers[n];L.push('| '+n+' | '+t.rules.join('+')+' | '+f4(t.period)+' | '+(t.monthly!==null?f4(t.monthly):'未折算')+' | '+t.pct.toFixed(1)+'% |');});
+    L.push('','## 4. 方案对比（USD / CNY 双口径）','','| 档位 | 当前 | 改造后 | 月节省 |','|---|---|---|---|');
+    Object.keys(res.tiers).forEach(n=>{const t=res.tiers[n],a=res.base-t.period;
+      L.push('| '+n+' | $'+f4(res.base)+' / ¥'+f2(res.base*FX)+' | $'+f4(a)+' / ¥'+f2(a*FX)+' | '+(t.monthly!==null?'$'+f4(t.monthly)+' / ¥'+f2(t.monthly*FX):'未折算')+' |');});
+    L.push('','## 5. 不可计算项与校验提示','','| 项 | 原因 | 需要补充的字段 |','|---|---|---|');
+    res.unknowns.forEach(u=>L.push('| '+u[0]+' | '+u[1]+' | '+u[2]+' |'));
+    L.push('','## 6. 口径与免责','',
+      '1. 定价基线核验日期 2026-12-29；未核价 / 冲突版本零估算，不拿同家族其他版本单价代算。',
+      '2. 公式见 `docs/SPEC.md` 第 4 节；长上下文缓存按未翻倍单价近似；推理档位是否影响 API 单价按同版本单价假设。',
+      '3. 降档须先做 ≥10 条同题 A/B，一次通过率不降才全量切换；能否落地以客户业务约束为准。',
+      '4. 本报告不含客户名称、API Key、邮箱、IP、原始 request_id。');
+    return L.join('\n')+'\n';
+  }
+  function download(text,name){
+    const blob=new Blob([text],{type:'text/markdown;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+  const DEMO=[
+    'timestamp,request_id,model,effort,input_tokens,output_tokens,cached_tokens,cache_write_tokens,cost,currency,task_type',
+    '2026-12-01T10:00:00Z,R001,gpt-6.2-sol,medium,100000,2000,0,0,0.24,USD,单文件 bug 修复',
+    '2026-12-01T10:00:01Z,R001,gpt-6.2-sol,medium,100000,2000,0,0,0.24,USD,单文件 bug 修复',
+    '2026-12-01T10:05:00Z,R002,gpt-6.2-sol,medium,300000,3000,0,0,1.65,USD,长上下文问答',
+    '2026-12-01T10:10:00Z,R003,claude-opus-5-6,high,20000,500,0,0,0.09,USD,代码审查',
+    '2026-12-01T10:15:00Z,R004,gpt-6.2-sol,low,100000,1000,0,0,0.21,USD,批量数据清洗',
+    '2026-12-01T10:20:00Z,R005,claude-haiku-5-5,medium,50000,1000,0,0,0.05,USD,单文件 bug 修复',
+    '2026-12-01T10:25:00Z,R006,gpt-6.2-sol,medium,100000,1000,1000,0,0.2081,USD,代码审查'
+  ].join('\n');
+  $('auBtnImport').addEventListener('click',()=>$('auFile').click());
+  $('auFile').addEventListener('change',e=>{
+    const f=e.target.files&&e.target.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=()=>{try{last=run(String(rd.result||''));render(last);}catch(err){alert('导入失败：'+err.message);}};
+    rd.readAsText(f,'UTF-8');e.target.value='';
+  });
+  $('auBtnDemo').addEventListener('click',()=>{last=run(DEMO);render(last);});
+  $('auBtnExport').addEventListener('click',()=>{
+    if(!last){alert('请先导入账单 CSV 或载入示例');return;}
+    download(reportMD(last),'AI账单体检报告.md');
+  });
+})();
+</script>
+</body>
+</html>

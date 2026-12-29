@@ -1,0 +1,17 @@
+{
+  "total": 134,
+  "by_client": {
+    "codex": {
+      "supported": 36,
+      "unsupported": 8
+    },
+    "claude": {
+      "supported": 65
+    },
+    "agy": {
+      "supported": 11,
+      "unsupported": 14
+    }
+  },
+  "supported": 112
+}

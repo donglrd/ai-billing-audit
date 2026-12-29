@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>账单提交清单</title><style>
+:root{--bg:#ffffff;--soft:#f4f7fb;--blue-soft:#e8f1fb;--line:#d7e2ef;
+--ink:#1c2430;--muted:#5b6674;--primary:#1f4e79;--accent:#2b6cb0;--warn:#8a5a00;--warn-bg:#fdf5e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+line-height:1.7;font-size:15px}.wrap{max-width:960px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:30px;line-height:1.3;margin:0 0 14px;color:var(--ink);font-weight:700}
+h2{font-size:21px;margin:34px 0 12px;padding-left:12px;border-left:3px solid var(--primary)}
+h3{font-size:17px;margin:24px 0 8px;color:var(--primary)}
+p{margin:0 0 12px}table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;font-size:14px}
+th{background:var(--blue-soft);color:var(--primary);font-weight:600}
+tr:nth-child(even) td{background:#fafcff}
+ul,ol{margin:8px 0 12px;padding-left:24px}li{margin-bottom:6px}
+blockquote{margin:14px 0;padding:10px 16px;background:var(--warn-bg);border-left:3px solid #d6b26b;color:var(--warn);font-size:14px}
+blockquote p{margin:0 0 6px}blockquote p:last-child{margin:0}
+code{background:var(--soft);border:1px solid var(--line);padding:1px 5px;border-radius:3px;font-size:13px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto}
+pre code{background:none;border:none;padding:0}
+hr{border:none;border-top:1px solid var(--line);margin:28px 0}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+strong{color:var(--ink)}
+@media(max-width:680px){.wrap{padding:20px 16px 48px}h1{font-size:24px}table{font-size:12px}}
+@media print{.wrap{max-width:none}}
+</style></head><body><div class="wrap"><h1>账单提交清单</h1>
+<h2>账单提交清单（客户版）</h2>
+<blockquote><p>版本：v1.0｜日期：2026-12-30｜对应规格：<code>docs/SPEC.md</code> 第 2 节字段映射与脱敏规则</p><p>提交方式：先在落地页「咨询服务与下单方式」确认流程与报价，确认后私聊交付脱敏账单；自助用户可直接用开源工具在本地复算，账单不出本机。</p></blockquote>
+<hr>
+<h3>一句话说明</h3>
+<p>不需要给完整账单，也不需要给任何对话内容。<strong>只要脱敏后的 token 汇总（或逐请求明细的少数字段）</strong>，就能出一份逐项可复算的《AI 账单体检报告》。</p>
+<h3>一、最少需要哪些字段</h3>
+<table><thead><tr><th>字段</th><th>是否必填</th><th>单位 / 格式</th><th>说明</th></tr></thead><tbody><tr><td>模型版本</td><td>✅ 必填</td><td>如 <code>gpt-6.1-terra</code>、<code>claude-opus-5-6</code>、<code>gemini-4-carbon</code></td><td>用于匹配版本级定价基线</td></tr><tr><td>推理档位</td><td>建议填</td><td><code>low</code> / <code>medium</code> / <code>high</code> / <code>xhigh</code> / <code>max</code></td><td>用于按档位分析成本-质量前沿；模型名自带档位时照填</td></tr><tr><td>输入 tokens</td><td>✅ 必填</td><td>整数（tokens，全量）</td><td>若账单为未命中量，另填缓存命中量</td></tr><tr><td>输出 tokens</td><td>✅ 必填</td><td>整数（tokens）</td><td>—</td></tr><tr><td>缓存命中 tokens</td><td>建议填</td><td>整数（tokens）</td><td>缺失则按 0 计，低命中项不估算节省</td></tr><tr><td>费用 / 币种</td><td>建议填</td><td>数字 + <code>USD</code>/<code>CNY</code></td><td>用于核对计费口径，误差 &gt;5% 会单列</td></tr><tr><td>时间</td><td>可选</td><td>ISO 8601</td><td>用于按 30 天折算月节省额；缺失则不折算</td></tr><tr><td>请求 ID</td><td>可选</td><td>脱敏后一致标识</td><td>用于识别重复重试；缺失时若有时间戳+模型+输入摘要+失败/空输出，可按 SPEC R5 替代判定</td></tr><tr><td>缓存写入 tokens</td><td>可选</td><td>整数（tokens）</td><td>用于识别缓存写入浪费（R6）；缺失时跳过该规则</td></tr></tbody></table>
+<p><strong>粒度很重要</strong>：逐请求明细可检出规则子集，具体取决于缓存写入量、时间戳、同前缀历史样本等字段是否齐备；只有月度/每日聚合汇总时，只做总量分布与月折算估算，单次阈值类规则会跳过并在报告中标注「低置信度」。</p>
+<h3>二、三种提交方式（任选其一）</h3>
+<ol><li><strong>OpenAI 官方 usage CSV</strong>：直接导出后，将 <code>request_id</code> 一致替换为脱敏标识，并删掉组织名、邮箱、IP、prompt 原文等列，保留上表字段即可。</li><li><strong>第三方中转账单 CSV / TSV</strong>：导出「模型版本 / 推理档位 / 输入 / 输出 / 缓存命中 / 费用 / 时间」列；中转若按元结算，币种填 <code>CNY</code>。</li><li><strong>手工汇总表</strong>：从控制台或 CodexBar 抄下每类任务的模型、输入、输出、缓存命中与费用，按下面模板填即可。</li></ol>
+<h4>最小模板（示例数据，仅示意格式，非真实账单）</h4>
+<pre><code class="csv">时间,模型版本,推理档位,输入tokens,输出tokens,缓存命中,费用,币种
+2026-12-28T10:00:00Z,gpt-6.1-terra,medium,24000,1800,0,0.030,USD
+2026-12-28T10:05:00Z,gpt-6.2-sol,high,310000,2400,12000,0.650,USD
+2026-12-28T10:12:00Z,gpt-6-luna,low,50000,900,40000,0.009,USD</code></pre>
+<p>单位兼容：表头带 <code>(K)</code> × 1000、带 <code>(1M)</code> × 1,000,000；数值带 <code>K</code> 后缀同样自动换算。</p>
+<h3>三、脱敏规则（提交前必做）</h3>
+<p><strong>必须删除 / 打码</strong>：</p>
+<ul><li>[ ] API Key、Access Token、账号密码、组织 ID</li><li>[ ] 客户名称、公司名、姓名、邮箱、手机号、IP 地址</li><li>[ ] <code>request_id</code>、订单号、会话 ID：<strong>同一原 ID 必须一致替换为同一脱敏标识</strong>（如原 <code>req_a7f…</code> 恒定映射为 <code>R001</code>），否则无法识别重复重试；不同原 ID 不可映射到同一标识</li><li>[ ] Prompt 原文、对话内容、代码片段、文件名、仓库名、URL 中的业务信息</li><li>[ ] 错误堆栈里的路径与内网地址</li></ul>
+<p><strong>可以保留</strong>：模型名、token 数字、费用数字、时间、脱敏后的任务分类标签（如「单测生成」「批量清洗」）。</p>
+<blockquote><p>校验口径：<code>0 ≤ 缓存命中 tokens ≤ 输入 tokens</code>；输入 tokens 按包含命中量的全量口径。若中转账单的「输入」是不含命中的净输入，请先执行 <code>输入 += 缓存命中</code>，并在备注中说明。</p></blockquote>
+<h3>四、提交前自检</h3>
+<ul><li>[ ] 文件大小与字段已确认，仅含上表字段</li><li>[ ] 全文搜索 <code>sk-</code>、<code>Bearer</code>、<code>@</code>、公司名，均无命中</li><li>[ ] 账单周期明确（起止日期），便于折算月节省额</li><li>[ ] 已注明实际结算单价（中转或官方），未注明时按 SPEC 参考价估算并在报告中标注假设</li><li>[ ] 已知业务约束一并写明（如「必须保留旗舰档质量」「Batch 不可延迟」），避免给出不可执行的建议</li></ul>
+<h3>五、隐私承诺</h3>
+<ul><li>原始账单<strong>不进入任何公开产物</strong>，不用于案例，不对外转发；</li><li>只保留脱敏聚合结果与必要样例行，报告交付后可按你的要求删除留存；</li><li>静态分析优先在本地完成，不把 prompt 或代码内容上传给第三方；</li><li>报告中的节省额均为按输入数据复算的估算值，需人工确认业务约束后再执行改造。</li></ul>
+<hr>
+<blockquote><p>提交前请确认：提交渠道、留存周期与保密约定。本清单只定义字段与脱敏要求，不自动接收或上传任何文件。</p></blockquote>
+</div></body></html>

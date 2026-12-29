@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分层实测摘要（模型版本 × 推理档位）</title><style>
+:root{--bg:#ffffff;--soft:#f4f7fb;--blue-soft:#e8f1fb;--line:#d7e2ef;
+--ink:#1c2430;--muted:#5b6674;--primary:#1f4e79;--accent:#2b6cb0;--warn:#8a5a00;--warn-bg:#fdf5e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+line-height:1.7;font-size:15px}.wrap{max-width:960px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:30px;line-height:1.3;margin:0 0 14px;color:var(--ink);font-weight:700}
+h2{font-size:21px;margin:34px 0 12px;padding-left:12px;border-left:3px solid var(--primary)}
+h3{font-size:17px;margin:24px 0 8px;color:var(--primary)}
+p{margin:0 0 12px}table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;font-size:14px}
+th{background:var(--blue-soft);color:var(--primary);font-weight:600}
+tr:nth-child(even) td{background:#fafcff}
+ul,ol{margin:8px 0 12px;padding-left:24px}li{margin-bottom:6px}
+blockquote{margin:14px 0;padding:10px 16px;background:var(--warn-bg);border-left:3px solid #d6b26b;color:var(--warn);font-size:14px}
+blockquote p{margin:0 0 6px}blockquote p:last-child{margin:0}
+code{background:var(--soft);border:1px solid var(--line);padding:1px 5px;border-radius:3px;font-size:13px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto}
+pre code{background:none;border:none;padding:0}
+hr{border:none;border-top:1px solid var(--line);margin:28px 0}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+strong{color:var(--ink)}
+@media(max-width:680px){.wrap{padding:20px 16px 48px}h1{font-size:24px}table{font-size:12px}}
+@media print{.wrap{max-width:none}}
+</style></head><body><div class="wrap"><h1>分层实测摘要（模型版本 × 推理档位）</h1>
+<h2>分层实测摘要（模型版本 × 推理档位）</h2>
+<blockquote><p>样本：1792 条全量实测｜组合：112 个｜已核价组合：77 个｜来源：<code>output/成本-质量前沿-全量.md</code></p></blockquote>
+<h3>一次通过率与均分 Top 12</h3>
+<table><thead><tr><th>客户端 / 模型版本 / 档位</th><th>样本</th><th>一次通过</th><th>均分</th><th>均输入 tok</th><th>均输出 tok</th><th>缓存命中%</th><th>均耗时 s</th><th>官方参考成本($)</th></tr></thead><tbody><tr><td>agy / gemini-4-hydrogen / low</td><td>16</td><td>100%</td><td>5.00</td><td>5990</td><td>320</td><td>0.0</td><td>9.1</td><td>$0.01138</td></tr><tr><td>agy / gemini-4-hydrogen / medium</td><td>16</td><td>100%</td><td>5.00</td><td>5990</td><td>546</td><td>0.0</td><td>9.8</td><td>$0.01308</td></tr><tr><td>agy / gemini-4-hydrogen / high</td><td>16</td><td>100%</td><td>5.00</td><td>5990</td><td>816</td><td>0.0</td><td>11.2</td><td>$0.01510</td></tr><tr><td>agy / gemini-4-carbon / low</td><td>16</td><td>100%</td><td>5.00</td><td>4573</td><td>106</td><td>37.5</td><td>10.5</td><td>$0.01727</td></tr><tr><td>agy / gemini-4-neon / low</td><td>16</td><td>100%</td><td>5.00</td><td>5990</td><td>343</td><td>0.0</td><td>17.0</td><td>$0.02311</td></tr><tr><td>agy / gemini-4-neon / medium</td><td>16</td><td>100%</td><td>5.00</td><td>5990</td><td>580</td><td>0.0</td><td>12.8</td><td>$0.02668</td></tr><tr><td>claude / claude-opus-5-6 / max</td><td>16</td><td>100%</td><td>5.00</td><td>3784</td><td>686</td><td>0.0</td><td>11.4</td><td>$0.02886</td></tr><tr><td>claude / claude-opus-5-6 / medium</td><td>16</td><td>100%</td><td>5.00</td><td>3915</td><td>708</td><td>0.0</td><td>12.7</td><td>$0.02983</td></tr><tr><td>claude / claude-opus-5-6 / xhigh</td><td>16</td><td>100%</td><td>5.00</td><td>3920</td><td>725</td><td>0.0</td><td>9.6</td><td>$0.03018</td></tr><tr><td>agy / gemini-4-hydrogen / xhigh</td><td>16</td><td>100%</td><td>5.00</td><td>5990</td><td>2848</td><td>0.0</td><td>19.7</td><td>$0.03034</td></tr><tr><td>claude / claude-opus-5-6 / low</td><td>16</td><td>100%</td><td>5.00</td><td>3875</td><td>752</td><td>0.0</td><td>15.0</td><td>$0.03053</td></tr><tr><td>claude / claude-sonnet-5-5 / low</td><td>16</td><td>100%</td><td>5.00</td><td>11845</td><td>699</td><td>0.0</td><td>8.5</td><td>$0.03068</td></tr></tbody></table>
+<h3>质量达标且已核价的最低参考成本 Top 6</h3>
+<p>（筛选条件：一次通过 ≥ 75%、均分 ≥ 4；未核价版本不进入成本排序）</p>
+<table><thead><tr><th>客户端 / 模型版本 / 档位</th><th>一次通过</th><th>均分</th><th>官方参考成本($)</th></tr></thead><tbody><tr><td>agy / gemini-4-hydrogen / low</td><td>100%</td><td>5.00</td><td>$0.01138</td></tr><tr><td>agy / gemini-4-hydrogen / medium</td><td>100%</td><td>5.00</td><td>$0.01308</td></tr><tr><td>codex / gpt-6.1-terra / medium</td><td>75%</td><td>4.50</td><td>$0.01462</td></tr><tr><td>agy / gemini-4-hydrogen / high</td><td>100%</td><td>5.00</td><td>$0.01510</td></tr><tr><td>codex / gpt-6.1-terra / high</td><td>75%</td><td>4.50</td><td>$0.01586</td></tr><tr><td>codex / gpt-5.6-terra / high</td><td>75%</td><td>4.50</td><td>$0.01675</td></tr></tbody></table>
+<h3>口径与局限</h3>
+<ul><li>评分对象为 <code>(模型版本, 推理强度, 任务类型)</code>，不再按 CLI 家族笼统排名。</li><li>推理档位是否影响 API 单价尚未逐家核验，当前按同版本单价计算；中转实际结算价以客户账单为准。</li><li>CLI 启动注入的固定开销单列，不归因到模型版本或档位；轻量客观任务，不含 272K+ 长上下文与真实大型代码库。</li><li>同一版本的不同档位间，均输入 token 相差最高 1.31 倍（agy / gemini-4-carbon，3 个档位：4573 → 5990 tok）；固定开销受档位影响明显，不能只归因到模型版本。</li></ul>
+</div></body></html>

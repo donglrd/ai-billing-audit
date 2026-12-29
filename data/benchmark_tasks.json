@@ -1,0 +1,66 @@
+[
+  {
+    "id": "T1",
+    "category": "单次 bug 定位与修复（单文件）",
+    "check_type": "python_assert",
+    "prompt": "下面函数本应返回数组前 n 个元素之和，但有一个 off-by-one 错误。\n\ndef sum_first_n(arr, n):\n    return sum(arr[:n+1])\n\n只输出修正后的完整 Python 函数代码，不要任何解释或测试。",
+    "assert_code": "assert sum_first_n([1,2,3,4], 2) == 3\nassert sum_first_n([], 0) == 0\nassert sum_first_n([5], 1) == 5\nassert sum_first_n([1,2,3], 3) == 6",
+    "forbid": ["n+1", "n + 1"]
+  },
+  {
+    "id": "T2",
+    "category": "跨文件重构（10–20 文件）",
+    "check_type": "python_assert",
+    "prompt": "三个模块里有重复的用户格式化逻辑：\n\ndef fmt_user_a(name, email): return name.strip() + ' <' + email.strip() + '>'\ndef fmt_user_b(name, email): return name.strip().upper() + ' <' + email.strip().lower() + '>'\ndef fmt_user_c(name, email): return name.strip().lower() + ' <' + email.strip() + '>'\n\n把它们合并为一个函数 def fmt_user(name, email, style='default')，支持 default/upper/lower 三种 style，行为与上面一致。只输出完整 Python 代码，不要解释。",
+    "assert_code": "assert fmt_user(' Alice ', ' A@B.COM ') == 'Alice <A@B.COM>'\nassert fmt_user('Alice', 'A@B.COM', 'upper') == 'ALICE <a@b.com>'\nassert fmt_user('Alice', 'A@B.COM', 'lower') == 'alice <A@B.COM>'",
+    "forbid": []
+  },
+  {
+    "id": "T3",
+    "category": "单元测试生成与补全",
+    "check_type": "pytest_style",
+    "prompt": "为下面函数写单元测试，覆盖：正常键值、值为空、值中含等号、无等号抛 ValueError。\n\ndef parse_kv(line):\n    k, v = line.split('=', 1)\n    return k.strip(), v.strip()\n\n只输出可运行的 pytest 测试代码，不要解释。",
+    "need_keywords": ["parse_kv", "pytest.raises", "ValueError"],
+    "min_asserts": 4
+  },
+  {
+    "id": "T4",
+    "category": "代码审查 / PR Review",
+    "check_type": "keywords",
+    "prompt": "审查下面代码，指出恰好 2 个明确缺陷及修复方式，不超过 100 字：\n\ndef divide(a, b):\n    return a / b\n\ndef read_first(path):\n    f = open(path)\n    return f.readline()",
+    "need_keywords_any": [["ZeroDivisionError", "除零", "b == 0", "b!=0"], ["with", "close", "f.close"]],
+    "forbid": []
+  },
+  {
+    "id": "T5",
+    "category": "技术方案设计与文档撰写",
+    "check_type": "keywords",
+    "prompt": "用不超过 150 字说明给 HTTP 请求加指数退避重试的 3 个关键设计点（必须覆盖幂等性、退避策略、重试上限），并给出一个 Python 装饰器函数签名。不要输出长篇代码。",
+    "need_keywords_any": [["幂等"], ["退避", "backoff"], ["上限", "max", "次数"], ["def "]],
+    "forbid": []
+  },
+  {
+    "id": "T6",
+    "category": "长上下文代码库问答（轻量基准）",
+    "check_type": "order_keywords",
+    "prompt": "阅读以下代码库规范摘录，回答最后的问题，只输出一句话。\n\n[模块 config_loader.py] 生产环境端口读取异常多因加载顺序错误。规范明确规定：配置源优先级为 env 环境变量 高于 file 配置文件 高于 default 默认值。若顺序写反，容器会先读默认 8080 再被文件覆盖，导致环境变量注入失效。\n[模块 db_pool.py] 连接池大小由 file 与 env 共同决定，env 优先。\n[模块 cache.py] 缓存开关仅由 default 与 env 决定。\n[模块 logging.py] 日志级别遵循全局优先级规则，不单独覆盖。\n[模块 metrics.py] 指标暴露端口读取顺序同 config_loader。\n[模块 health.py] 健康检查路径固定，不参与配置合并。\n[模块 auth.py] 密钥只从 env 读取，禁止落盘。\n[模块 worker.py] worker 数量由 file 提供默认值，env 可覆盖。\n\n问题：配置加载的优先级顺序是什么？哪个模块负责该规则？",
+    "need_keywords_any": [["config_loader"], ["env", "环境变量"]],
+    "ordered_keywords": ["env", "file", "default"]
+  },
+  {
+    "id": "T7",
+    "category": "多步 Agent 任务（修复+测试+迭代）",
+    "check_type": "python_assert",
+    "prompt": "写一个可独立运行的完整 Python 脚本，完成 3 步：1) 读取 JSON 字符串 '{\"a\":1,\"b\":2}'；2) 将每个值乘 3；3) 按 key 排序后打印 (key, value) 元组列表。只输出代码，不要解释。",
+    "assert_code": "assert RESULT == [('a', 3), ('b', 6)]",
+    "harness": "import json, io, contextlib, ast, builtins\n_src = __CODE__\n# 运行脚本并捕获打印输出\n_buf = io.StringIO()\nwith contextlib.redirect_stdout(_buf):\n    exec(compile(_src, '<generated>', 'exec'), {'__name__': '__main__'})\n_out = _buf.getvalue().strip()\nRESULT = ast.literal_eval(_out)\n",
+    "forbid": []
+  },
+  {
+    "id": "T8",
+    "category": "批量数据清洗脚本",
+    "check_type": "clean_lines",
+    "prompt": "把下面 7 行数据清洗为去重、去首尾空格、全小写的唯一行列表（按首次出现顺序），只输出清洗后的 5 行，每行一个词，不要解释和编号：\n\n  Apple \n\napple\n Banana\nCHERRY\ncherry\n  date  \nElderberry",
+    "expected": ["apple", "banana", "cherry", "date", "elderberry"]
+  }
+]
